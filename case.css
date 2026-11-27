@@ -53,3 +53,11 @@ section.part h2 small { display: block; font-family: "Hanken Grotesk", sans-seri
 footer { text-align: center; font-size: 0.8125rem; color: rgba(44,42,36,0.55); padding: 2rem 1rem 3rem; }
 
 @media (max-width: 760px) { section.part { grid-template-columns: 1fr; } .grid2 { grid-template-columns: 1fr; } }
+
+/* real images */
+.cover-img.trio { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.6rem, 2vw, 1.4rem); padding: clamp(1rem, 3vw, 2.2rem); background: #e7e0f1; }
+.cover-img.trio img { width: 100%; box-shadow: 0 10px 20px -12px rgba(44,42,36,0.45); transition: transform 0.6s var(--ease); }
+.cover-img.trio img:nth-child(1) { transform: rotate(-2deg); }
+.cover-img.trio img:nth-child(3) { transform: rotate(2deg); }
+.cover-img.trio:hover img { transform: translateY(-6px) rotate(0); }
+.shot-img { width: 100%; border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); }
