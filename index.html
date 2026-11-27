@@ -133,6 +133,37 @@
   .tape.b { bottom: 10%; left: 6%; transform: rotate(2deg); background: rgba(200,255,60,0.8); }
   .stamp { position: absolute; bottom: 4%; right: 6%; font-family: "Allura", cursive; font-size: 2rem; color: var(--olive); transform: rotate(-6deg); }
 
+  /* selected work */
+  .sec-head { max-width: 1100px; margin: 0 auto clamp(3rem, 6vw, 5rem); }
+  .sec-title { font-family: "Newsreader", serif; font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.2; margin: 0; max-width: 22ch; }
+  .feature { max-width: 1100px; margin: 0 auto clamp(5rem, 10vw, 8rem); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .feature.flip .feature-text { order: 2; }
+  .num { font-family: "Newsreader", serif; font-size: 0.95rem; color: var(--lavender); margin: 0 0 0.6rem; }
+  .meta { font-size: 0.875rem; color: rgba(44,42,36,0.65); margin: 1.2rem 0 1.4rem; }
+  .more { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--ink); text-decoration: none; font-weight: 500; padding-bottom: 2px; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 100% 3px no-repeat; transition: background-size 0.4s var(--ease); }
+  .more span { transition: transform 0.4s var(--ease); }
+  .more:hover span { transform: translateX(6px); }
+  a.collage { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+  .collage .checker { background: conic-gradient(var(--c1, #9c8bc4) 25%, var(--c2, #b8c49a) 0 50%, var(--c1, #9c8bc4) 0 75%, var(--c2, #b8c49a) 0) 0 0 / 56px 56px; }
+  .collage .photo { background: linear-gradient(135deg, var(--a), var(--b)); }
+  .collage:hover .tape.a { transform: rotate(-6deg) translateY(-4px); }
+  .tape { transition: transform 0.6s var(--ease); }
+  /* about */
+  .about { position: relative; z-index: 5; background: var(--cream); padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 5rem); }
+  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .portrait { aspect-ratio: 4 / 5; background: #e9dfd0; border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); transform: rotate(-2deg); display: grid; place-items: center; color: rgba(44,42,36,0.5); font-size: 0.875rem; }
+  .about .body { font-family: "Newsreader", serif; font-size: 1.15rem; line-height: 1.65; max-width: 44ch; }
+  .skills { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skills li { font-size: 0.8125rem; padding: 0.3rem 0.7rem; background: rgba(156,139,196,0.18); border-radius: 999px; }
+  .todo { background: rgba(200,255,60,0.5); font-family: "Hanken Grotesk", sans-serif; font-size: 0.85em; }
+  /* contact */
+  .contact { position: relative; z-index: 5; background: var(--cream); text-align: center; padding: 4rem 1rem 3rem; border-top: 1px solid rgba(44,42,36,0.08); }
+  .contact .script { font-family: "Allura", cursive; font-size: clamp(3.5rem, 8vw, 5.5rem); color: var(--indigo); margin: 0 0 1rem; }
+  .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin: 0 0 2.5rem; }
+  .contact .links a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s var(--ease); }
+  .contact .links a:hover { background-size: 100% 3px; }
+  .contact .fine { font-size: 0.8125rem; color: rgba(44,42,36,0.55); margin: 0; }
+  @media (max-width: 760px) { .feature, .about-inner { grid-template-columns: 1fr; } .feature.flip .feature-text { order: 0; } }
   @media (max-width: 760px) {
     .spread-inner { grid-template-columns: 1fr; } .collage { min-height: 380px; }
     .label { display: none; }
@@ -149,7 +180,7 @@
 
   <header class="bar">
     <a class="logo" href="#" aria-label="Irene Liang, home">il</a>
-    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a></nav>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Resume</a></nav>
   </header>
 
   <section class="hero">
@@ -171,24 +202,91 @@
   </main>
 
   <section class="spread" id="work">
-    <div class="spread-inner">
-      <div>
-        <p class="kicker">Featured project</p>
-        <h2 class="script">UXPA</h2>
+    <header class="sec-head">
+      <p class="kicker">Selected work</p>
+      <h2 class="sec-title">Three projects, three ways of making things easier.</h2>
+    </header>
+
+    <article class="feature">
+      <div class="feature-text">
+        <p class="num">01</p>
+        <h3 class="script">UXPA</h3>
         <p class="script-sub">New York City</p>
-        <p class="body">This is a sample of how a project page could feel: a magazine spread with real writing, and small journal details around the pictures.</p>
-        <p class="body">Text stays clean and easy to read. The tape, vellum and checker paper only live in the margins.</p>
+        <p class="body">Instagram templates and a scrollytelling website for a real client, a professional UX community that wanted more people at its events.</p>
+        <p class="meta">Client project · Visual design · Front end</p>
+        <a class="more" href="uxpa.html">Read the case study <span>→</span></a>
       </div>
-      <div class="collage">
-        <div class="checker"></div>
-        <div class="photo">Project photo goes here</div>
-        <div class="vellum">Vellum note: a short caption or a quote from a user test, layered over the photo.</div>
+      <a class="collage" href="uxpa.html" aria-label="UXPA NYC case study">
+        <span class="checker"></span>
+        <span class="photo" style="--a:#f3c9a0;--b:#9c8bc4">UXPA image goes here</span>
+        <span class="vellum">Event templates with no headshots: just time, date and place, so the team can post in minutes.</span>
         <span class="tape a">INSTAGRAM TEMPLATES</span>
         <span class="tape b">FALL 2026</span>
-        <span class="stamp">Irene</span>
+      </a>
+    </article>
+
+    <article class="feature flip">
+      <div class="feature-text">
+        <p class="num">02</p>
+        <h3 class="script">Be1_Space</h3>
+        <p class="script-sub">find your place</p>
+        <p class="body">A platform that helps students find places to study, work and hang out. I built the front end with a team of four.</p>
+        <p class="meta">Team of 4 · Front end · React, Next.js, Supabase</p>
+        <a class="more" href="be1space.html">Read the case study <span>→</span></a>
+      </div>
+      <a class="collage" href="be1space.html" aria-label="Be1_Space case study">
+        <span class="checker" style="--c1:#b8c49a;--c2:#f3c9a0"></span>
+        <span class="photo" style="--a:#b8c49a;--b:#f7efe1">Be1_Space screens go here</span>
+        <span class="vellum">A note about one decision you made in the front end.</span>
+        <span class="tape a">WEB APP</span>
+        <span class="tape b">DEMO</span>
+      </a>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <p class="num">03</p>
+        <h3 class="script">Forme</h3>
+        <p class="script-sub">a crochet quiz</p>
+        <p class="body">A personality quiz that matches you with a crochet project you will actually finish, with a 3D preview and the full pattern.</p>
+        <p class="meta">Solo · UX, coding · Node.js, Express, 3D models</p>
+        <a class="more" href="forme.html">Read the case study <span>→</span></a>
+      </div>
+      <a class="collage" href="forme.html" aria-label="Forme case study">
+        <span class="checker" style="--c1:#f3c9a0;--c2:#9c8bc4"></span>
+        <span class="photo" style="--a:#9c8bc4;--b:#f3c9a0">Forme quiz screens go here</span>
+        <span class="vellum">Four results on two simple scales: playful or cozy, detailed or simple.</span>
+        <span class="tape a">QUIZ</span>
+        <span class="tape b">3D PREVIEW</span>
+      </a>
+    </article>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="portrait">Your photo</div>
+      <div>
+        <p class="kicker">About</p>
+        <h2 class="sec-title">Hi, I’m Irene.</h2>
+        <p class="body">I study Interactive Media Arts at NYU Tisch. I like the moment when something new also feels easy, so I design in Figma, build in code, and sometimes make things you can touch.</p>
+        <p class="body">Before this I designed onboarding at a startup and helped run user studies in a research lab. <span class="todo">[Write 1–2 more lines in your own words.]</span></p>
+        <ul class="skills">
+          <li>Figma</li><li>Prototyping</li><li>User research</li><li>React</li><li>Next.js</li><li>Three.js</li><li>p5.js</li><li>Arduino</li><li>Unity</li>
+        </ul>
       </div>
     </div>
   </section>
+
+  <footer class="contact" id="contact">
+    <p class="script">Say hello</p>
+    <p class="links">
+      <a href="mailto:sl11551@nyu.edu">sl11551@nyu.edu</a>
+      <a href="#" class="todo-link">LinkedIn</a>
+      <a href="https://github.com/irene23311">GitHub</a>
+      <a href="#" class="todo-link" id="resume">Resume (PDF)</a>
+    </p>
+    <p class="fine">Designed and coded by Irene Liang, 2026</p>
+  </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
