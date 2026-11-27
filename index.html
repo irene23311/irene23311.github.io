@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irene Liang — Tower of Heaven cover demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* colors from the bag */
+    --lavender: #9c8bc4;
+    --peach: #f3c9a0;
+    --olive: #5e6b3a;
+    --cream: #f7efe1;
+    --zipper: #e6dbc4;
+    --neon: #c8ff3c;
+    --ink: #2c2a24;
+    --indigo: #3e3a8c;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  /* soft light on the "gallery wall" */
+  .wall {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(45% 60% at 68% 35%, #fffaf1 0%, transparent 70%),
+      radial-gradient(40% 40% at 15% 85%, rgba(243,201,160,0.28), transparent 70%),
+      radial-gradient(35% 35% at 90% 90%, rgba(156,139,196,0.18), transparent 70%),
+      var(--cream);
+  }
+  /* the fix for last time's bug: the canvas must be told its size */
+  canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; display: block; }
+
+  .bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 6;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+    font-size: 0.875rem;
+  }
+  .logo { position: relative; display: inline-block; font-family: "Allura", cursive; font-size: 2.1rem; line-height: 1; color: var(--indigo); text-decoration: none; transition: transform 0.5s var(--ease); }
+  .logo::after { content: ""; position: absolute; right: -9px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--neon); outline: 1px solid rgba(44,42,36,0.2); }
+  .logo:hover { transform: rotate(-8deg) scale(1.08); }
+  .bar nav { display: flex; gap: 1.4rem; }
+  .bar nav a { color: inherit; text-decoration: none; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s var(--ease); }
+  .bar nav a:hover { background-size: 100% 3px; }
+
+  /* hero text sits on the left, the tower on the right */
+  .hero {
+    position: relative; z-index: 3; min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 clamp(1rem, 6vw, 5rem) 12vh;
+    pointer-events: none;
+  }
+  .hero > * { pointer-events: auto; }
+  .kicker { font-size: 0.875rem; color: var(--olive); margin: 0 0 0.4rem; letter-spacing: 0.02em; }
+  .name { display: inline-block; align-self: flex-start; font-family: "Allura", cursive; font-weight: 400; font-size: clamp(4.5rem, 11vw, 9.5rem); line-height: 0.85; color: transparent; white-space: nowrap; margin: 0; user-select: none; }
+  #dust { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; }
+  .role { font-family: "Newsreader", serif; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.45; max-width: 30ch; margin: 1.2rem 0 0; }
+  .cue { margin-top: 2.2rem; font-size: 0.875rem; color: rgba(44,42,36,0.7); }
+  .cue .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--neon); outline: 1px solid rgba(44,42,36,0.25); margin-right: 0.5rem; vertical-align: middle; animation: blink 2s infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+
+  /* museum-style label for the artwork */
+  .label {
+    position: fixed; z-index: 4; right: clamp(1rem, 4vw, 3rem); bottom: 9vh;
+    max-width: 17rem; padding: 0.9rem 1.1rem 1rem;
+    background: rgba(255,255,255,0.5); backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 14px 26px -18px rgba(44,42,36,0.45);
+    font-size: 0.8125rem; line-height: 1.5; transform: rotate(1.5deg);
+    transition: opacity 0.6s var(--ease);
+  }
+  .label b { font-family: "Newsreader", serif; font-weight: 400; font-style: italic; font-size: 1.05rem; }
+  .label::before { content: ""; position: absolute; top: -9px; left: 1rem; width: 58px; height: 18px; background: rgba(200,255,60,0.65); transform: rotate(-5deg); }
+
+  /* hover tag that names the language of a strip */
+  .lang {
+    position: fixed; z-index: 7; pointer-events: none;
+    padding: 0.25rem 0.6rem; font-size: 0.8125rem;
+    background: rgba(230,219,196,0.92); color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translate(14px, -50%) rotate(-2deg);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .lang.on { opacity: 1; }
+
+  /* scroll notes */
+  .story { position: relative; z-index: 3; }
+  .story { height: 150vh; }
+  .pin { position: sticky; top: 0; height: 100vh; pointer-events: none; }
+  .note {
+    max-width: 24rem; font-family: "Newsreader", serif; font-size: 1.35rem; line-height: 1.4;
+    padding: 1.1rem 1.3rem 1.2rem; background: rgba(255,255,255,0.55); backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.85); border-radius: 3px; position: relative;
+    box-shadow: 0 16px 30px -22px rgba(44,42,36,0.5);
+    opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .note.on { opacity: 1; transform: none; }
+  .note::before { content: ""; position: absolute; top: -10px; left: 1.2rem; width: 64px; height: 20px; background: rgba(156,139,196,0.5); transform: rotate(-4deg); }
+  .note.one { position: absolute; left: clamp(1rem, 7vw, 6rem); top: 22vh; transform: translateY(24px) rotate(-1.5deg); }
+  .note.two { position: absolute; left: clamp(2rem, 20vw, 17rem); top: 47vh; transform: translateY(24px) rotate(1.2deg); }
+  .note.two::before { background: rgba(200,255,60,0.6); left: auto; right: 1.4rem; transform: rotate(5deg); }
+  .note.one.on { transform: rotate(-1.5deg); } .note.two.on { transform: rotate(1.2deg); }
+  @media (max-width: 760px) { .note.one { left: 1rem; top: 14vh; } .note.two { left: 2.5rem; top: 46vh; } }
+
+  /* journal spread sample */
+  .spread {
+    position: relative; z-index: 5; background: var(--cream); color: var(--ink);
+    padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 5rem) 7rem;
+    border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px -34px rgba(44,42,36,0.35);
+  }
+  .spread-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .script { font-family: "Allura", cursive; font-size: clamp(4.5rem, 10vw, 7.5rem); line-height: 0.8; color: var(--indigo); margin: 0; font-weight: 400; }
+  .script-sub { font-family: "Allura", cursive; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--lavender); margin: 0.2rem 0 1.5rem 2.5rem; }
+  .spread p.body { font-family: "Newsreader", serif; font-size: 1.15rem; line-height: 1.65; max-width: 36ch; margin: 0 0 1rem; }
+  .collage { position: relative; min-height: 460px; }
+  .checker { position: absolute; inset: 40% -6% -8% 10%; background: conic-gradient(var(--lavender) 25%, #b8c49a 0 50%, var(--lavender) 0 75%, #b8c49a 0) 0 0 / 56px 56px; opacity: 0.55; border-radius: 6px; transform: rotate(2deg); }
+  .photo { position: absolute; top: 4%; left: 4%; width: 74%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--peach), #e9b38a 40%, var(--lavender)); border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); transform: rotate(-2.5deg); display: grid; place-items: center; font-size: 0.875rem; color: rgba(44,42,36,0.6); transition: transform 0.8s var(--ease); }
+  .vellum { position: absolute; top: 26%; right: 0; width: 46%; aspect-ratio: 3 / 4; background: rgba(255,255,255,0.45); backdrop-filter: blur(3px); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 30px -20px rgba(44,42,36,0.45); transform: rotate(3deg); padding: 1.1rem; font-family: "Newsreader", serif; font-size: 0.95rem; line-height: 1.5; transition: transform 0.8s var(--ease); }
+  .collage:hover .photo { transform: rotate(-1deg) translateY(-6px); }
+  .collage:hover .vellum { transform: rotate(1deg) translate(6px, -10px); }
+  .tape { position: absolute; padding: 0.3rem 0.75rem; font-size: 0.8rem; letter-spacing: 0.04em; background: rgba(230,219,196,0.85); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .tape.a { top: 1%; left: 30%; transform: rotate(-3deg); }
+  .tape.b { bottom: 10%; left: 6%; transform: rotate(2deg); background: rgba(200,255,60,0.8); }
+  .stamp { position: absolute; bottom: 4%; right: 6%; font-family: "Allura", cursive; font-size: 2rem; color: var(--olive); transform: rotate(-6deg); }
+
+  @media (max-width: 760px) {
+    .spread-inner { grid-template-columns: 1fr; } .collage { min-height: 380px; }
+    .label { display: none; }
+    .hero { padding-bottom: 8vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .note { transition: none; } .cue .dot { animation: none; } }
+</style>
+</head>
+<body>
+  <div class="wall"></div>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="lang" id="lang"></div>
+
+  <header class="bar">
+    <a class="logo" href="#" aria-label="Irene Liang, home">il</a>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="name">Irene Liang</h1>
+    <p class="role">Experience designer and creative technologist in Brooklyn. I design and build things that feel easy to use.</p>
+    <p class="cue"><span class="dot"></span>Move your mouse, then scroll</p>
+  </section>
+
+  <aside class="label" id="label">
+    <b>Tower of Heaven</b>, 2023 / 2026<br>
+    Paper and glue, now in code. Each strip says the same sentence from Genesis 11, in a different language.
+  </aside>
+
+  <main class="story">
+    <div class="pin">
+      <p class="note one" data-at="0.3">In the story, people started speaking different languages. They could no longer understand each other, and the tower was never finished.</p>
+      <p class="note two" data-at="0.6">I see design as the opposite of Babel: helping people and tools understand each other, with less friction.</p>
+    </div>
+  </main>
+
+  <section class="spread" id="work">
+    <div class="spread-inner">
+      <div>
+        <p class="kicker">Featured project</p>
+        <h2 class="script">UXPA</h2>
+        <p class="script-sub">New York City</p>
+        <p class="body">This is a sample of how a project page could feel: a magazine spread with real writing, and small journal details around the pictures.</p>
+        <p class="body">Text stays clean and easy to read. The tape, vellum and checker paper only live in the margins.</p>
+      </div>
+      <div class="collage">
+        <div class="checker"></div>
+        <div class="photo">Project photo goes here</div>
+        <div class="vellum">Vellum note: a short caption or a quote from a user test, layered over the photo.</div>
+        <span class="tape a">INSTAGRAM TEMPLATES</span>
+        <span class="tape b">FALL 2026</span>
+        <span class="stamp">Irene</span>
+      </div>
+    </div>
+  </section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(async function () {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = innerWidth < 760;
+
+  /* The same sentence (Genesis 11:4) in older and newer languages, oldest first,
+     like the arrangement in the original sculpture. */
+  const LANGS = [
+    { name: "Hebrew", rtl: true, text: "וַיֹּאמְרוּ הָבָה נִבְנֶה־לָּנוּ עִיר וּמִגְדָּל וְרֹאשׁוֹ בַשָּׁמַיִם וְנַעֲשֶׂה־לָּנוּ שֵׁם" },
+    { name: "Ancient Greek", text: "Καὶ εἶπαν· Δεῦτε οἰκοδομήσωμεν ἑαυτοῖς πόλιν καὶ πύργον, οὗ ἔσται ἡ κεφαλὴ ἕως τοῦ οὐρανοῦ, καὶ ποιήσωμεν ἑαυτοῖς ὄνομα" },
+    { name: "Latin", text: "Et dixerunt: Venite, faciamus nobis civitatem et turrim, cujus culmen pertingat ad cælum: et celebremus nomen nostrum" },
+    { name: "Chinese", text: "他们说：来吧！我们要建造一座城和一座塔，塔顶通天，为要传扬我们的名" },
+    { name: "Arabic", rtl: true, text: "وَقَالُوا: هَلُمَّ نَبْنِ لأَنْفُسِنَا مَدِينَةً وَبُرْجًا رَأْسُهُ بِالسَّمَاءِ، وَنَصْنَعُ لأَنْفُسِنَا اسْمًا" },
+    { name: "Japanese", text: "又曰けるは去來邑と塔とを建て其塔の頂を天にいたらしめん斯して我等名を揚て" },
+    { name: "Spanish", text: "Y dijeron: Vamos, edifiquemos nos una ciudad y una torre, cuya cúspide llegue al cielo; y hagámonos un nombre" },
+    { name: "French", text: "Ils dirent encore: Allons! bâtissons-nous une ville et une tour dont le sommet touche au ciel, et faisons-nous un nom" },
+    { name: "German", text: "Und sprachen: Wohlauf, laßt uns eine Stadt und einen Turm bauen, des Spitze bis an den Himmel reiche, daß wir uns einen Namen machen" },
+    { name: "Russian", text: "И сказали они: построим себе город и башню, высотою до небес, и сделаем себе имя" },
+    { name: "Korean", text: "또 말하되 자, 성과 대를 쌓아 대 꼭대기를 하늘에 닿게 하여 우리 이름을 내고" },
+    { name: "English", text: "Then they said, 'Come, let us build ourselves a city, with a tower that reaches to the heavens, so that we may make a name for ourselves;'" },
+  ];
+
+  try { await document.fonts.load('40px "Newsreader"'); } catch (e) {}
+
+  /* ---------- one paper texture per language ---------- */
+  const TEX_W = 4096, TEX_H = 64;
+  function paperTexture(lang, i) {
+    const cv = document.createElement("canvas"); cv.width = TEX_W; cv.height = TEX_H;
+    const ctx = cv.getContext("2d");
+    // paper, very slightly tinted with the bag colors
+    const tints = ["#fbf7ef", "#fbf5f0", "#f8f5fb", "#fbf8ee"];
+    ctx.fillStyle = tints[i % tints.length]; ctx.fillRect(0, 0, TEX_W, TEX_H);
+    // fibers
+    for (let k = 0; k < 900; k++) {
+      ctx.fillStyle = `rgba(120,100,80,${Math.random() * 0.05})`;
+      ctx.fillRect(Math.random() * TEX_W, Math.random() * TEX_H, 2 + Math.random() * 10, 1);
+    }
+    ctx.fillStyle = "#34312b";
+    ctx.textBaseline = "middle";
+    ctx.font = '34px "Newsreader", "Noto Serif", "Songti SC", "Times New Roman", serif';
+    if (lang.rtl) ctx.direction = "rtl";
+    const line = lang.text + "      ";
+    const w = ctx.measureText(line).width;
+    if (lang.rtl) { ctx.textAlign = "right"; for (let x = TEX_W; x > -w; x -= w) ctx.fillText(line, x, TEX_H / 2 + 2); }
+    else { ctx.textAlign = "left"; for (let x = 0; x < TEX_W; x += w) ctx.fillText(line, x, TEX_H / 2 + 2); }
+    const tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = 8;
+    return tex;
+  }
+
+  /* ---------- three.js ---------- */
+  const canvas = document.getElementById("c");
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  camera.position.set(0, 0, 13);
+  const tower = new THREE.Group();
+  scene.add(tower);
+
+  /* ---------- the strips: a tall cone hanging from one point ---------- */
+  const STRIPS = small ? 70 : 110, SEG = 48;
+  const TOP = 4.6, BOTTOM = -3.6, RADIUS = 1.55, WIDTH = 0.1;
+  const UNIT = WIDTH * (TEX_W / TEX_H); // world length of one texture repeat
+  const strips = [];
+
+  const perLang = LANGS.map(() => ({ pos: [], uv: [], t: [], rnd: [], dir: [], id: [], idx: [] }));
+  for (let s = 0; s < STRIPS; s++) {
+    const L = s % LANGS.length;
+    const B = perLang[L];
+    const theta = (s / STRIPS) * Math.PI * 2 * 7.3 + Math.random() * 0.4; // spread languages around
+    const r = RADIUS * (0.55 + Math.random() * 0.5);
+    const bottom = BOTTOM + Math.random() * 1.4;  // loose, uneven ends
+    const top = TOP - Math.random() * 0.25;
+    const rnd = Math.random();
+    const twist = (Math.random() - 0.5) * 1.6;
+    const dir = [Math.cos(theta), Math.sin(theta)];
+    const len = top - bottom;
+    const uOff = Math.random() * 10;
+    const base = B.pos.length / 3;
+    for (let k = 0; k <= SEG; k++) {
+      const t = k / SEG;
+      // ease the curve so the cone flares near the bottom, like the sculpture
+      const spread = Math.pow(t, 1.25);
+      const cx = dir[0] * r * spread, cz = dir[1] * r * spread;
+      const cy = top - t * len;
+      // the strip faces outward; it twists a little along its length
+      const a = theta + Math.PI / 2 + twist * t;
+      const wx = Math.cos(a) * WIDTH / 2, wz = Math.sin(a) * WIDTH / 2;
+      B.pos.push(cx - wx, cy, cz - wz, cx + wx, cy, cz + wz);
+      const u = uOff + (t * len) / UNIT;
+      B.uv.push(u, 0, u, 1);
+      B.t.push(t, t); B.rnd.push(rnd, rnd); B.dir.push(dir[0], dir[1], dir[0], dir[1]); B.id.push(s, s);
+      if (k < SEG) { const i = base + k * 2; B.idx.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); }
+    }
+    strips.push({ L, mid: new THREE.Vector3(dir[0] * r * 0.5, top - 0.55 * len, dir[1] * r * 0.5), rnd });
+  }
+
+  const uniforms = {
+    uTime: { value: 0 }, uScatter: { value: 0 }, uWind: { value: new THREE.Vector2() },
+    uHover: { value: -1 }, uRot: { value: 0 }, uLight: { value: new THREE.Vector2(-0.7, 0.7).normalize() },
+  };
+
+  const vertexShader = `
+    attribute float aT; attribute float aRnd; attribute vec2 aDir; attribute float aId;
+    uniform float uTime, uScatter, uHover, uRot; uniform vec2 uWind, uLight;
+    uniform float uShadow;
+    varying vec2 vUv; varying float vShade; varying float vHover; varying float vFade;
+    void main() {
+      vec3 p = position;
+      float t = aT;
+      float sway = t * t;
+      // gentle air in the room, stronger at the free ends
+      p.x += sway * (0.16 * sin(uTime * 0.55 + aRnd * 6.28) + uWind.x * 1.4);
+      p.z += sway * (0.14 * cos(uTime * 0.47 + aRnd * 9.1) + uWind.y * 0.8);
+      p.x += 0.035 * t * sin(uTime * 1.4 + t * 7.0 + aRnd * 20.0);
+      // a hovered strip lifts toward you
+      float h = step(abs(aId - uHover), 0.5);
+      p.xz += aDir * h * 0.12 * t;
+
+      // scroll: the tower comes apart and the strips drift away
+      float s = smoothstep(aRnd * 0.35, aRnd * 0.35 + 0.65, uScatter);
+      float ang = s * (aRnd - 0.5) * 3.0;
+      p.xz = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * p.xz;
+      p.xz += aDir * s * (2.5 + aRnd * 5.0) * (0.35 + t);
+      p.y += s * (sin(aRnd * 31.0) * 2.4 + (t - 0.5) * 1.2);
+      p += s * vec3(sin(uTime * 0.35 + aRnd * 10.0), cos(uTime * 0.3 + aRnd * 7.0), 0.0) * 0.35;
+
+      // slow turn of the whole tower
+      p.xz = mat2(cos(uRot), -sin(uRot), sin(uRot), cos(uRot)) * p.xz;
+      // shadow pass: flatten onto the wall behind, off to the right
+      if (uShadow > 0.5) { p.x = p.x * 1.08 + 1.5 + (4.6 - p.y) * 0.12; p.z = -3.2; }
+
+      vUv = uv;
+      vShade = 0.86 + 0.14 * dot(aDir, uLight);
+      vHover = h;
+      vFade = s;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`;
+
+  function stripMaterial(tex) {
+    return new THREE.ShaderMaterial({
+      uniforms: { ...uniforms, uTex: { value: tex }, uShadow: { value: 0 } },
+      vertexShader, side: THREE.DoubleSide, transparent: true,
+      fragmentShader: `
+        uniform sampler2D uTex; varying vec2 vUv; varying float vShade; varying float vHover; varying float vFade;
+        void main() {
+          vec3 c = texture2D(uTex, vUv).rgb * vShade;
+          // a hint of neon green on the strip under the mouse
+          c = mix(c, c * vec3(0.86, 1.0, 0.55), vHover * 0.55);
+          gl_FragColor = vec4(c, 1.0 - vFade * 0.55);
+        }`,
+    });
+  }
+  const shadowMat = new THREE.ShaderMaterial({
+    uniforms: { ...uniforms, uShadow: { value: 1 } },
+    vertexShader, side: THREE.DoubleSide, transparent: true, depthWrite: false,
+    fragmentShader: `
+      varying float vFade;
+      void main() { gl_FragColor = vec4(0.36, 0.33, 0.48, 0.018 * (1.0 - vFade)); }`,
+  });
+
+  perLang.forEach((B, L) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(B.pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(B.uv, 2));
+    g.setAttribute("aT", new THREE.Float32BufferAttribute(B.t, 1));
+    g.setAttribute("aRnd", new THREE.Float32BufferAttribute(B.rnd, 1));
+    g.setAttribute("aDir", new THREE.Float32BufferAttribute(B.dir, 2));
+    g.setAttribute("aId", new THREE.Float32BufferAttribute(B.id, 1));
+    g.setIndex(B.idx);
+    const shadow = new THREE.Mesh(g, shadowMat); shadow.renderOrder = 0; shadow.frustumCulled = false;
+    const mesh = new THREE.Mesh(g, stripMaterial(paperTexture(LANGS[L], L))); mesh.renderOrder = 1; mesh.frustumCulled = false;
+    tower.add(shadow, mesh);
+  });
+
+  /* ---------- the thread it hangs from ---------- */
+  const thread = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.006, 0.006, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0x8a8378, transparent: true, opacity: 0.6 })
+  );
+  thread.position.y = TOP + 4; tower.add(thread);
+
+  /* ---------- mouse: wind, parallax and hover ---------- */
+  const mouse = { x: 0, y: 0, px: null, py: null, vx: 0, vy: 0, cx: -999, cy: -999 };
+  addEventListener("pointermove", (e) => {
+    mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5;
+    if (mouse.px !== null) { mouse.vx += (e.clientX - mouse.px) * 0.0009; mouse.vy += (e.clientY - mouse.py) * 0.0006; }
+    mouse.px = e.clientX; mouse.py = e.clientY; mouse.cx = e.clientX; mouse.cy = e.clientY;
+  });
+  addEventListener("pointerleave", () => { mouse.cx = mouse.cy = -999; });
+  const langTag = document.getElementById("lang");
+  const tmp = new THREE.Vector3();
+  function findHover() {
+    if (uniforms.uScatter.value > 0.15 || mouse.cx < 0) return -1;
+    let best = -1, bestD = 16;
+    strips.forEach((s, i) => {
+      // compare against several points along the strip
+      for (let k = 0; k < 3; k++) {
+        tmp.copy(s.mid); tmp.y += (k - 1) * 1.6; tmp.x *= 1 + (k - 1) * 0.3; tmp.z *= 1 + (k - 1) * 0.3;
+        { const r = uniforms.uRot.value, c = Math.cos(r), sn = Math.sin(r), x = tmp.x, z = tmp.z; tmp.x = c * x + sn * z; tmp.z = -sn * x + c * z; }
+        tower.localToWorld(tmp); tmp.project(camera);
+        const sx = (tmp.x + 1) / 2 * innerWidth, sy = (1 - tmp.y) / 2 * innerHeight;
+        const d = Math.hypot(sx - mouse.cx, sy - mouse.cy);
+        if (d < bestD && tmp.z < 1) { bestD = d; best = i; }
+      }
+    });
+    return best;
+  }
+
+  const _ray = new THREE.Raycaster(), _plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), _hit = new THREE.Vector3();
+  function toWorld(sx, sy) {
+    _ray.setFromCamera({ x: sx / innerWidth * 2 - 1, y: -(sy / innerHeight) * 2 + 1 }, camera);
+    _ray.ray.intersectPlane(_plane, _hit);
+    return _hit.clone();
+  }
+  function resize() {
+    tower.position.x = innerWidth > 760 ? Math.min(3.4, camera.aspect * 1.9) : 0;
+    tower.scale.setScalar(innerWidth > 760 ? 0.86 : 0.6);
+    tower.position.y = innerWidth > 760 ? -0.55 : 1.6;
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    // tower on the right on wide screens, centered on phones
+
+  }
+  addEventListener("resize", resize); resize();
+
+  /* ---------- loop ---------- */
+  const notes = [...document.querySelectorAll(".note")];
+  const label = document.getElementById("label");
+  const story = document.querySelector(".story");
+  let sc = 0;
+  const clock = new THREE.Clock();
+  function frame() {
+    const t = calm ? 0 : clock.getElapsedTime();
+    uniforms.uTime.value = t;
+
+    // scroll progress through the story (0 at the top, 1 when the notes are done)
+    const target = Math.min(1.2, Math.max(0, scrollY / (story.offsetTop + story.offsetHeight - innerHeight)));
+    sc += (target - sc) * (calm ? 1 : 0.07);
+    uniforms.uScatter.value = Math.min(1, sc * 1.15);
+
+    // wind follows the mouse movement and calms down by itself
+    mouse.vx *= 0.94; mouse.vy *= 0.94;
+    uniforms.uWind.value.x += (Math.max(-0.5, Math.min(0.5, mouse.vx)) - uniforms.uWind.value.x) * 0.08;
+    uniforms.uWind.value.y += (Math.max(-0.4, Math.min(0.4, mouse.vy)) - uniforms.uWind.value.y) * 0.08;
+
+    // slow turn of the tower plus a bit of depth from the mouse
+    uniforms.uRot.value = (calm ? 0 : t * 0.06) + mouse.x * 0.35;
+    camera.position.x += (mouse.x * 0.8 - camera.position.x) * 0.05;
+    camera.position.y += (-mouse.y * 0.5 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+
+
+    const h = findHover();
+    uniforms.uHover.value = h;
+    if (h >= 0) {
+      langTag.textContent = LANGS[strips[h].L].name;
+      langTag.style.left = mouse.cx + "px"; langTag.style.top = mouse.cy + "px";
+      langTag.classList.add("on"); document.body.style.cursor = "pointer";
+    } else { langTag.classList.remove("on"); document.body.style.cursor = ""; }
+
+    label.style.opacity = sc > 0.12 ? 0 : 1;
+    notes.forEach((n) => n.classList.toggle("on", sc > parseFloat(n.dataset.at)));
+
+    const sp = (y) => { tmp.set(0, y, 0); tower.localToWorld(tmp); tmp.project(camera); return [(tmp.x + 1) / 2 * innerWidth, (1 - tmp.y) / 2 * innerHeight]; };
+    const ap = sp(TOP), bp = sp(BOTTOM + 0.6);
+    tmp.set(RADIUS * 0.8, 0, 0); tower.localToWorld(tmp); tmp.project(camera);
+    window.TOWER = { ax: ap[0], ay: ap[1], bx: bp[0], by: bp[1], r: Math.abs((tmp.x + 1) / 2 * innerWidth - bp[0]) };
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+<script>
+/* ---------- the name, made of dust ---------- */
+(async function () {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.getElementById("dust"), ctx = cv.getContext("2d");
+  const h1 = document.querySelector(".name");
+  const COLORS = ["#3e3a8c", "#3e3a8c", "#3e3a8c", "#7c69b4", "#9c8bc4", "#d98a52", "#5e6b3a", "#8fd61a"];
+  let dpr = 1, P = [];
+  const mouse = { x: -999, y: -999 };
+  addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+
+  async function build() {
+    try { await document.fonts.load(getComputedStyle(h1).fontSize + ' "Allura"'); } catch (e) {}
+    // keep the name from running into the tower
+    h1.style.fontSize = "";
+    const maxW = innerWidth * (innerWidth > 760 ? 0.6 : 0.9);
+    const rw = h1.scrollWidth;
+    if (rw > maxW) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * maxW / rw + "px";
+    dpr = Math.min(devicePixelRatio, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    // draw the name off-screen where the heading sits, then turn the ink into dots
+    const r = h1.getBoundingClientRect();
+    const top = r.top + scrollY;
+    const off = document.createElement("canvas");
+    const W = Math.ceil(r.width + 80), H = Math.ceil(r.height + 80);
+    off.width = W; off.height = H;
+    const o = off.getContext("2d");
+    const cs = getComputedStyle(h1);
+    o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    o.textBaseline = "alphabetic"; o.fillStyle = "#000";
+    const m = o.measureText(h1.textContent);
+    o.fillText(h1.textContent, 20, 40 + (r.height + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    const data = o.getImageData(0, 0, W, H).data;
+    // find the dot on the "i" in Liang: ink above the x-height, just after "Irene L"
+    const base = 40 + (r.height + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    const xh = o.measureText("n").actualBoundingBoxAscent;
+    const x0 = 20 + o.measureText("Irene L").width, wi = o.measureText("i").width;
+    let sx = 0, sy = 0, n = 0;
+    for (let y = 0; y < base - xh - 4; y++) for (let x = Math.floor(x0 - wi * 0.2); x < x0 + wi * 2; x++) {
+      if (x >= 0 && x < W && data[(y * W + x) * 4 + 3] > 130) { sx += x; sy += y; n++; }
+    }
+    const dx = n ? sx / n : x0 + wi * 0.6, dy = n ? sy / n : base - xh * 1.6;
+    window.ANCHOR = { x: r.left - 20 + dx, y: top - 40 + dy, gap: (base - dy) + parseFloat(cs.fontSize) * 0.14 };
+    const step = 2;
+    P = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+      if (data[(y * W + x) * 4 + 3] > 130) {
+        const hx = r.left - 20 + x + (Math.random() - 0.5) * 1.5, hy = top - 40 + y + (Math.random() - 0.5) * 1.5;
+        P.push({ hx, hy, x: hx + (Math.random() - 0.5) * 300, y: hy + (Math.random() - 0.5) * 200, vx: 0, vy: 0,
+          c: COLORS[(Math.random() * COLORS.length) | 0], s: 0.8 + Math.random() * 1.1, k: Math.random() * 100,
+          dx: (Math.random() - 0.3) * 2, dy: -0.4 - Math.random() * 1.2,
+          trav: Math.random() < 0.07, ph: Math.random(), sp: 0.035 + Math.random() * 0.04,
+          ty: Math.random(), tsx: Math.random() * 2 - 1, arc: 40 + Math.random() * 160 });
+      }
+    }
+  }
+  await build();
+  let t0 = 0; addEventListener("resize", () => { clearTimeout(t0); t0 = setTimeout(build, 200); });
+
+  function frame(ms) {
+    const t = ms / 1000;
+    const scatter = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.9)));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const T = window.TOWER;
+    const ease = (u) => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    for (const p of P) {
+      // home position, gently breathing; when scrolling, it drifts up and away like the paper strips
+      const wob = calm ? 0 : 1;
+      let tx = p.hx + Math.sin(t * 0.8 + p.k) * 0.9 * wob;
+      let ty = p.hy - scrollY + Math.cos(t * 0.7 + p.k * 1.3) * 0.9 * wob;
+      const fly = scatter * scatter;
+      tx += fly * (p.dx * 260 + Math.sin(t * 0.4 + p.k) * 40);
+      ty += fly * (p.dy * 300 + scrollY * 0.85 + Math.cos(t * 0.3 + p.k) * 40);
+      // spring toward the target
+      p.vx += (tx - p.x) * 0.035; p.vy += (ty - p.y) * 0.035;
+      // the cursor brushes dots aside
+      const ddx = p.x - mouse.x, ddy = p.y - mouse.y, d2 = ddx * ddx + ddy * ddy;
+      if (d2 < 9000) { const f = (1 - d2 / 9000) * 2.2; const d = Math.sqrt(d2) + 0.01; p.vx += ddx / d * f; p.vy += ddy / d * f; }
+      p.vx *= 0.84; p.vy *= 0.84;
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -20 || p.y > innerHeight + 20) continue;
+      ctx.globalAlpha = 1 - scatter * 0.6;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.s, p.s);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
