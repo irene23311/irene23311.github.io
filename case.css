@@ -61,3 +61,4 @@ footer { text-align: center; font-size: 0.8125rem; color: rgba(44,42,36,0.55); p
 .cover-img.trio img:nth-child(3) { transform: rotate(2deg); }
 .cover-img.trio:hover img { transform: translateY(-6px) rotate(0); }
 .shot-img { width: 100%; border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); }
+.facts a { color: var(--indigo); }
