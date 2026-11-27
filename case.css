@@ -62,3 +62,7 @@ footer { text-align: center; font-size: 0.8125rem; color: rgba(44,42,36,0.55); p
 .cover-img.trio:hover img { transform: translateY(-6px) rotate(0); }
 .shot-img { width: 100%; border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); }
 .facts a { color: var(--indigo); }
+.clip { margin: 1.5rem 0; }
+.clip video { width: 100%; display: block; border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); background: #111; }
+.clip figcaption { font-size: 0.8125rem; color: rgba(44,42,36,0.65); margin-top: 0.6rem; }
+.grid2 .clip { margin: 0; }
