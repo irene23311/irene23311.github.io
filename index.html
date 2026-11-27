@@ -45,8 +45,8 @@
     padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
     font-size: 0.875rem;
   }
-  .logo { position: relative; display: inline-block; font-family: "Allura", cursive; font-size: 2.1rem; line-height: 1; color: var(--indigo); text-decoration: none; transition: transform 0.5s var(--ease); }
-  .logo::after { content: ""; position: absolute; right: -9px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--neon); outline: 1px solid rgba(44,42,36,0.2); }
+  .logo { position: relative; display: inline-block; font-family: "Allura", cursive; font-size: 3.4rem; line-height: 1; color: var(--indigo); text-decoration: none; transition: transform 0.5s var(--ease); }
+  .logo::after { content: ""; position: absolute; right: -10px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--neon); outline: 1px solid rgba(44,42,36,0.2); }
   .logo:hover { transform: rotate(-8deg) scale(1.08); }
   .bar nav { display: flex; gap: 1.4rem; }
   .bar nav a { color: inherit; text-decoration: none; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s var(--ease); }
@@ -56,22 +56,23 @@
   .hero {
     position: relative; z-index: 3; min-height: 100vh;
     display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 clamp(1rem, 6vw, 5rem) 12vh;
+    padding: 0 clamp(1rem, 6vw, 5rem) 12vh clamp(1rem, 11vw, 12rem);
     pointer-events: none;
   }
   .hero > * { pointer-events: auto; }
   .kicker { font-size: 0.875rem; color: var(--olive); margin: 0 0 0.4rem; letter-spacing: 0.02em; }
   .name { display: inline-block; align-self: flex-start; font-family: "Allura", cursive; font-weight: 400; font-size: clamp(4.5rem, 11vw, 9.5rem); line-height: 0.85; color: transparent; white-space: nowrap; margin: 0; user-select: none; }
   #dust { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; }
-  .role { font-family: "Newsreader", serif; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.45; max-width: 30ch; margin: 1.2rem 0 0; }
-  .cue { margin-top: 2.2rem; font-size: 0.875rem; color: rgba(44,42,36,0.7); }
+  .role { font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.6; max-width: 34ch; margin: 1.4rem 0 0 0.3rem; color: rgba(44,42,36,0.82); }
+  .role em { font-family: "Newsreader", serif; font-style: italic; font-size: 1.12em; color: var(--indigo); }
+  .cue { margin: 2rem 0 0 0.3rem; font-size: 0.875rem; color: rgba(44,42,36,0.7); }
   .cue .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--neon); outline: 1px solid rgba(44,42,36,0.25); margin-right: 0.5rem; vertical-align: middle; animation: blink 2s infinite; }
   @keyframes blink { 50% { opacity: 0.25; } }
 
   /* museum-style label for the artwork */
   .label {
     position: fixed; z-index: 4; right: clamp(1rem, 4vw, 3rem); bottom: 9vh;
-    max-width: 17rem; padding: 0.9rem 1.1rem 1rem;
+    width: 15rem; padding: 0.9rem 1.1rem 1rem;
     background: rgba(255,255,255,0.5); backdrop-filter: blur(4px);
     border: 1px solid rgba(255,255,255,0.8);
     box-shadow: 0 14px 26px -18px rgba(44,42,36,0.45);
@@ -153,13 +154,13 @@
 
   <section class="hero">
     <h1 class="name">Irene Liang</h1>
-    <p class="role">Experience designer and creative technologist in Brooklyn. I design and build things that feel easy to use.</p>
+    <p class="role">Experience designer and creative technologist in Brooklyn. I design and build things that feel <em>easy</em>, and a little bit <em>magical</em>.</p>
     <p class="cue"><span class="dot"></span>Move your mouse, then scroll</p>
   </section>
 
   <aside class="label" id="label">
     <b>Tower of Heaven</b>, 2023 / 2026<br>
-    Paper and glue, now in code. Each strip says the same sentence from Genesis 11, in a different language.
+    One sentence from Genesis 11, in twelve languages. Paper, now in code.
   </aside>
 
   <main class="story">
@@ -455,6 +456,15 @@
     } else { langTag.classList.remove("on"); document.body.style.cursor = ""; }
 
     label.style.opacity = sc > 0.12 ? 0 : 1;
+    // keep the label tucked beside the bottom of the tower
+    const TW = window.TOWER;
+    if (TW && innerWidth > 760) {
+      const lw = label.offsetWidth, lh = label.offsetHeight;
+      const lx = Math.min(TW.bx + TW.r * 0.95 + 12, innerWidth - lw - 16);
+      const ly = Math.min(TW.by - (TW.by - TW.ay) * 0.12 - lh, innerHeight - lh - 24);
+      label.style.left = lx + "px"; label.style.top = ly + "px";
+      label.style.right = "auto"; label.style.bottom = "auto";
+    }
     notes.forEach((n) => n.classList.toggle("on", sc > parseFloat(n.dataset.at)));
 
     const sp = (y) => { tmp.set(0, y, 0); tower.localToWorld(tmp); tmp.project(camera); return [(tmp.x + 1) / 2 * innerWidth, (1 - tmp.y) / 2 * innerHeight]; };
