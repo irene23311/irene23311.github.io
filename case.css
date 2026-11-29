@@ -72,3 +72,5 @@ footer { text-align: center; font-size: 0.8125rem; color: rgba(44,42,36,0.55); p
 .grid2 .pic img { aspect-ratio: 16 / 11; object-fit: cover; object-position: top; background: #fff; }
 .pic figcaption { font-size: 0.8125rem; color: rgba(44,42,36,0.65); margin-top: 0.6rem; }
 .zoom { display: block; cursor: zoom-in; }
+.cover-img.be1 { aspect-ratio: auto; background: #0b0f1a; }
+.cover-img.be1 img { width: 100%; }

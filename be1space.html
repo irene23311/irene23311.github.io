@@ -16,48 +16,63 @@
 </header>
 <main class="wrap">
   <div class="hero">
-    <p class="kicker">Team project · <span class="todo">year</span></p>
+    <p class="kicker">Team project · Spring 2026</p>
     <h1 class="title">Be1_Space</h1>
-    <p class="lede">A platform that helps students find a place to study, work or hang out. I built the front end with a team of four.</p>
+    <p class="lede">A web app that helps NYU students find a place to study, work or meet up, with filters for noise, WiFi, price and more.</p>
     <dl class="facts">
-    <div><dt>My role</dt><dd>Front-end developer</dd></div>
-    <div><dt>Team</dt><dd>4 people (student club)</dd></div>
-    <div><dt>Time</dt><dd><span class="todo">when?</span></dd></div>
-    <div><dt>Tools</dt><dd>React, Next.js, Supabase</dd></div>
+    <div><dt>My role</dt><dd>Product designer</dd></div>
+    <div><dt>Team</dt><dd>4 people: 2 designers, 2 back-end developers</dd></div>
+    <div><dt>Time</dt><dd>Spring 2026, tech@nyu Tech Treks</dd></div>
+    <div><dt>Tools</dt><dd>Figma, Figma Make</dd></div>
     </dl>
   </div>
 
-  <div class="cover-img placeholder">Main image: the home screen or map view</div>
+  <div class="cover-img be1"><img src="images/be1/discover.jpg" alt="Be1_Space discover page: search bar, category and filter chips, and cards for study spots near NYU"></div>
 
   <section class="part">
     <h2><small>01</small>The problem</h2>
     <div>
-      <p><span class="todo">Why is it hard for students to find a good place to study or meet? One or two sentences, ideally from a real conversation or survey.</span></p>
+      <p>We kept running into the same moment: “we need somewhere to meet for our group project”, and then nobody could decide where to go. Is it quiet? Is there WiFi? Are there outlets? Will we even find seats?</p>
+      <p>That information was spread across maps, reviews and group chats. We wanted one place where students could answer these questions in a few taps.</p>
     </div>
   </section>
   <section class="part">
-    <h2><small>02</small>What I built</h2>
+    <h2><small>02</small>Structure first</h2>
     <div>
-      <ul>
-        <li><span class="todo">Main pages you built, e.g. search, place detail, sign in</span></li>
-        <li><span class="todo">One decision you made to make it easier to use</span></li>
-      </ul>
+      <p>We started with a sitemap. Everything branches from one landing page with search and filters, so the most common task, finding a spot, is always one step away.</p>
+      <figure class="pic"><a href="images/be1/sitemap.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/sitemap.jpg" alt="Sitemap: a landing and filter page leading to recommendations, maps, search, favorites and profile" loading="lazy"></a><figcaption>Sitemap</figcaption></figure>
+    </div>
+  </section>
+  <section class="part">
+    <h2><small>03</small>From wireframe to final design</h2>
+    <div>
+      <p>Our first lo-fi wireframe was a simple search page with a few filters. Once we set the color palette, we moved to a dark theme, because it simply looked better.</p>
+      <p>I used Figma Make to build a quick first draft of the high-fidelity screens, then refined the details by hand: <span class="todo">[which details did you change? e.g. card layout, filter chips, color, spacing]</span></p>
       <div class="grid2">
-        <div class="shot placeholder">Screen 1</div>
-        <div class="shot placeholder">Screen 2</div>
+        <figure class="pic"><a href="images/be1/lofi.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/lofi.jpg" alt="Light blue lo-fi wireframe with a search bar, location field and filter tags" loading="lazy"></a><figcaption>Lo-fi wireframe</figcaption></figure>
+        <figure class="pic"><a href="images/be1/discover.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/discover.jpg" alt="Dark high-fidelity discover page" loading="lazy"></a><figcaption>Final design</figcaption></figure>
       </div>
     </div>
   </section>
   <section class="part">
-    <h2><small>03</small>Working as a team</h2>
+    <h2><small>04</small>Key screens</h2>
     <div>
-      <p><span class="todo">How you split work with the designer/back end, and how you used Git together.</span></p>
+      <ul>
+        <li><b>Discover:</b> quick chips for WiFi, quiet, budget, open now, NYU discount and laptop-friendly, so you filter by what matters to you, not by address.</li>
+        <li><b>Spot page:</b> the questions students actually ask, answered at a glance: price, noise level, seats, outlets and opening hours.</li>
+        <li><b>Profile:</b> favorites and recently visited places, so you can go back to a spot that worked.</li>
+      </ul>
+      <div class="grid2">
+        <figure class="pic"><a href="images/be1/store.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/store.jpg" alt="Spot detail page with pricing, photos, noise level and details" loading="lazy"></a><figcaption>Spot page</figcaption></figure>
+        <figure class="pic"><a href="images/be1/profile.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/profile.jpg" alt="Profile page with favorites and study stats" loading="lazy"></a><figcaption>Profile</figcaption></figure>
+      </div>
     </div>
   </section>
   <section class="part">
-    <h2><small>04</small>Where it is now</h2>
+    <h2><small>05</small>Where it is now</h2>
     <div>
-      <p>The project is a working demo and has not launched yet. <span class="todo">What would you do next?</span></p>
+      <p>Our back-end teammates built the designs into a working demo with Next.js and Supabase. It is not launched yet, and some features, like the map, need a new API key to load.</p>
+      <p>Next, I would test the filters with real students to see which ones they actually use, and add photos of each spot. <span class="todo">[Edit if you have a different “next step” in mind.]</span></p>
     </div>
   </section>
 
