@@ -119,42 +119,44 @@
   }
   @media (prefers-reduced-motion: reduce) { .story .note { transition: none; } }
 
-  /* journal spread sample */
-  .spread {
-    position: relative; z-index: 5; background: var(--cream); color: var(--ink);
-    padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 5rem) 7rem;
-    border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px -34px rgba(44,42,36,0.35);
-  }
-  .spread-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-  .script { font-family: "Allura", cursive; font-size: clamp(4.5rem, 10vw, 7.5rem); line-height: 0.8; color: var(--indigo); margin: 0; font-weight: 400; }
-  .script-sub { font-family: "Allura", cursive; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--lavender); margin: 0.2rem 0 1.5rem 2.5rem; }
-  .spread p.body { font-family: "Newsreader", serif; font-size: 1.15rem; line-height: 1.65; max-width: 36ch; margin: 0 0 1rem; }
-  .collage { position: relative; min-height: 460px; }
-  .checker { position: absolute; inset: 40% -6% -8% 10%; background: conic-gradient(var(--lavender) 25%, #b8c49a 0 50%, var(--lavender) 0 75%, #b8c49a 0) 0 0 / 56px 56px; opacity: 0.55; border-radius: 6px; transform: rotate(2deg); }
-  .photo { position: absolute; top: 4%; left: 4%; width: 74%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--peach), #e9b38a 40%, var(--lavender)); border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); transform: rotate(-2.5deg); display: grid; place-items: center; font-size: 0.875rem; color: rgba(44,42,36,0.6); transition: transform 0.8s var(--ease); }
-  .vellum { position: absolute; top: 26%; right: 0; width: 46%; aspect-ratio: 3 / 4; background: rgba(255,255,255,0.45); backdrop-filter: blur(3px); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 30px -20px rgba(44,42,36,0.45); transform: rotate(3deg); padding: 1.1rem; font-family: "Newsreader", serif; font-size: 0.95rem; line-height: 1.5; transition: transform 0.8s var(--ease); }
-  .collage:hover .photo { transform: rotate(-1deg) translateY(-6px); }
-  .collage:hover .vellum { transform: rotate(1deg) translate(6px, -10px); }
-  .tape { position: absolute; padding: 0.3rem 0.75rem; font-size: 0.8rem; letter-spacing: 0.04em; background: rgba(230,219,196,0.85); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-  .tape.a { top: 1%; left: 30%; transform: rotate(-3deg); }
-  .tape.b { bottom: 10%; left: 6%; transform: rotate(2deg); background: rgba(200,255,60,0.8); }
-  .stamp { position: absolute; bottom: 4%; right: 6%; font-family: "Allura", cursive; font-size: 2rem; color: var(--olive); transform: rotate(-6deg); }
+  /* ---------- selected work: catalog entries ---------- */
+  .work { position: relative; z-index: 5; padding: 2rem 4vw 4rem;
+    background-image: linear-gradient(rgba(62,58,140,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(62,58,140,.05) 1px, transparent 1px); background-size: 48px 48px; }
+  .work-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+  .work-head h2 { margin: 0; font: 400 clamp(34px, 3.4vw, 46px) Newsreader, serif; }
+  .work-head span, .k { font: 600 11.5px "Hanken Grotesk"; letter-spacing: .16em; text-transform: uppercase; }
+  .entry { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding: clamp(3rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--ink); }
+  .entry .no { font: 15px Newsreader, serif; color: var(--lavender); }
+  .entry h3 { margin: 6px 0 4px; font: 400 clamp(44px, 5vw, 68px)/1 Newsreader, serif; }
+  .entry h3 a { text-decoration: none; }
+  .entry .sub { font: 26px Caveat, cursive; color: var(--indigo); margin: 0 0 18px; }
+  .entry .desc { font: 17px/1.6 Newsreader, serif; max-width: 34em; margin: 0 0 18px; }
+  .fields { margin: 0 0 24px; }
+  .fields div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted #8f887a; padding: 8px 0; font: 15px Newsreader, serif; }
+  .fields dt { font: 600 10.5px "Hanken Grotesk"; letter-spacing: .14em; color: #8a8378; text-transform: uppercase; padding-top: 3px; }
+  .fields dd { margin: 0; text-align: right; }
+  .more { font: 600 13px "Hanken Grotesk"; letter-spacing: .08em; text-decoration: none; padding-bottom: 3px; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 100% 3px no-repeat; transition: background-size .4s var(--ease); }
+  .more:hover { background-size: 100% 9px; }
+  /* the hanging print */
+  .hang { position: relative; display: block; padding-top: 44px; text-decoration: none; }
+  .hang::before { content: ""; position: absolute; left: -2%; right: -2%; top: 0; height: 4px; border-radius: 2px; background: linear-gradient(#a49a88, #7d7466); box-shadow: 0 2px 3px rgba(0,0,0,.15); }
+  .swing { position: relative; display: block; transform-origin: 50% -44px; transform: rotate(var(--r, -1deg)); transition: transform 1.2s var(--ease); }
+  .swing::before, .swing::after { content: ""; position: absolute; top: -44px; width: 1px; height: 44px; background: #8a8378; }
+  .swing::before { left: 12%; } .swing::after { right: 12%; }
+  .hang:hover .swing { animation: swing 2.4s var(--ease); }
+  @keyframes swing { 0% { transform: rotate(var(--r)); } 25% { transform: rotate(calc(var(--r) + 1.6deg)); } 55% { transform: rotate(calc(var(--r) - 1deg)); } 80% { transform: rotate(calc(var(--r) + .4deg)); } 100% { transform: rotate(var(--r)); } }
+  .print { display: block; background: #fff; padding: 10px; box-shadow: 8px 16px 22px rgba(60,40,20,.14); }
+  .print img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .print.empty { aspect-ratio: 16 / 10; display: grid; place-items: center; background: linear-gradient(135deg, #e7defa, #fbe3cc); font: 26px Caveat, cursive; color: var(--indigo); }
+  .mini { position: absolute; right: -3%; bottom: -14%; width: 28%; background: #fff; padding: 7px; box-shadow: 6px 12px 18px rgba(60,40,20,.18); transform: rotate(5deg); transition: transform .8s var(--ease); }
+  .mini img { display: block; width: 100%; }
+  .hang:hover .mini { transform: rotate(2deg) translateY(-8px); }
+  .washi { position: absolute; height: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .fig { display: block; margin-top: 22px; font: 22px Caveat, cursive; color: var(--indigo); transform: rotate(-1.5deg); }
+  .entry .star { position: absolute; width: 54px; height: 54px; right: -4%; top: 30px; }
+  .chip { position: absolute; padding: 6px 14px; border-radius: 40px; border: 2px solid #fff; font: 600 11px "Hanken Grotesk"; letter-spacing: .12em; box-shadow: 0 3px 6px rgba(0,0,0,.12); }
+  @media (max-width: 860px) { .entry { grid-template-columns: 1fr; } .mini { bottom: -8%; } .work-head span { display: none; } .fig { margin-top: 34px; font-size: 19px; } }
 
-  /* selected work */
-  .sec-head { max-width: 1100px; margin: 0 auto clamp(3rem, 6vw, 5rem); }
-  .sec-title { font-family: "Newsreader", serif; font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.2; margin: 0; max-width: 22ch; }
-  .feature { max-width: 1100px; margin: 0 auto clamp(5rem, 10vw, 8rem); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .feature.flip .feature-text { order: 2; }
-  .num { font-family: "Newsreader", serif; font-size: 0.95rem; color: var(--lavender); margin: 0 0 0.6rem; }
-  .meta { font-size: 0.875rem; color: rgba(44,42,36,0.65); margin: 1.2rem 0 1.4rem; }
-  .more { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--ink); text-decoration: none; font-weight: 500; padding-bottom: 2px; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 100% 3px no-repeat; transition: background-size 0.4s var(--ease); }
-  .more span { transition: transform 0.4s var(--ease); }
-  .more:hover span { transform: translateX(6px); }
-  a.collage { display: block; color: inherit; text-decoration: none; cursor: pointer; }
-  .collage .checker { background: conic-gradient(var(--c1, #9c8bc4) 25%, var(--c2, #b8c49a) 0 50%, var(--c1, #9c8bc4) 0 75%, var(--c2, #b8c49a) 0) 0 0 / 56px 56px; }
-  .collage .photo { background: linear-gradient(135deg, var(--a), var(--b)); }
-  .collage:hover .tape.a { transform: rotate(-6deg) translateY(-4px); }
-  .tape { transition: transform 0.6s var(--ease); }
   /* about */
   .about { position: relative; z-index: 5; background: var(--cream); padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 5rem); }
   .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
@@ -170,9 +172,8 @@
   .contact .links a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s var(--ease); }
   .contact .links a:hover { background-size: 100% 3px; }
   .contact .fine { font-size: 0.8125rem; color: rgba(44,42,36,0.55); margin: 0; }
-  @media (max-width: 760px) { .feature, .about-inner { grid-template-columns: 1fr; } .feature.flip .feature-text { order: 0; } }
+  @media (max-width: 760px) { .about-inner { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
-    .spread-inner { grid-template-columns: 1fr; } .collage { min-height: 380px; }
     .label { display: none; }
     .hero { padding-bottom: 8vh; }
   }
@@ -227,62 +228,51 @@
   <p class="note" style="--r:1.2deg">I see design as the opposite of Babel: helping people and tools understand each other, with less friction.</p>
 </main>
 
-  <section class="spread" id="work">
-    <header class="sec-head">
-      <h2 class="sec-title">Selected work</h2>
-    </header>
-
-    <article class="feature">
-      <div class="feature-text">
-        <p class="num">01</p>
-        <h3 class="script">UXPA</h3>
-        <p class="script-sub">New York City</p>
-        <p class="body">A redesign of the official website for UXPA NYC, a professional UX community, plus Instagram templates to bring more people to its events.</p>
-        <p class="meta">Client project · Team of 4 · Web redesign, social templates</p>
-        <a class="more" href="uxpa.html">Read the case study <span>→</span></a>
+  <section class="work" id="work">
+    <header class="work-head"><h2>Selected work</h2><span>Contents · 3 entries</span></header>
+    <article class="entry">
+      <div>
+        <p class="no">No. 01</p>
+        <h3><a href="uxpa.html">UXPA NYC</a></h3>
+        <p class="sub">a website for a UX community</p>
+        <p class="desc">A redesign of the official website for UXPA NYC, a professional UX community, plus Instagram templates to bring more people to its events.</p>
+        <dl class="fields"><div><dt>Role</dt><dd>Designer, front end</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>Year</dt><dd>Fall 2026</dd></div><div><dt>Type</dt><dd>Client · Web</dd></div></dl>
+        <a class="more" href="uxpa.html">Read the case study →</a>
       </div>
-      <a class="collage" href="uxpa.html" aria-label="UXPA NYC case study">
-        <span class="checker"></span>
-        <span class="photo" style="--a:#f3c9a0;--b:#9c8bc4;background:#e7e0f1 url(images/uxpa/template-date.jpg) center 30% / cover"></span>
-        <span class="vellum">Event templates with no headshots: just time, date and place, so the team can post in minutes.</span>
-        <span class="tape a">INSTAGRAM TEMPLATES</span>
-        <span class="tape b">FALL 2026</span>
+      <a class="hang" href="uxpa.html" aria-label="UXPA NYC case study">
+        <span class="swing" style="--r:-1deg"><span class="print"><img src="images/uxpa/new-home.jpg" alt="The new UXPA NYC homepage with a green-to-blue pixel header" loading="lazy"></span><span class="mini"><img src="images/uxpa/template-date.jpg" alt="An Instagram event template" loading="lazy"></span></span>
+        <span class="star sticker" aria-hidden="true"></span><span class="washi" style="right:6%;bottom:12%;width:78px;background:rgba(156,139,196,.5);transform:rotate(-8deg)"></span>
+        <span class="fig">fig. 01 — the new homepage + an event template</span>
       </a>
     </article>
-
-    <article class="feature flip">
-      <div class="feature-text">
-        <p class="num">02</p>
-        <h3 class="script">Be1_Space</h3>
-        <p class="script-sub">find your space</p>
-        <p class="body">A web app that helps NYU students find a place to study, work or meet up, with filters for noise, WiFi, price and more.</p>
-        <p class="meta">Team of 4 · Product design · Figma</p>
-        <a class="more" href="be1space.html">Read the case study <span>→</span></a>
+    <article class="entry">
+      <div>
+        <p class="no">No. 02</p>
+        <h3><a href="be1space.html">Be1_Space</a></h3>
+        <p class="sub">find your space to study</p>
+        <p class="desc">A web app that helps NYU students find a place to study, work or meet up, with filters for noise, WiFi, price and more.</p>
+        <dl class="fields"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>Year</dt><dd>Spring 2026</dd></div><div><dt>Type</dt><dd>Product · App</dd></div></dl>
+        <a class="more" href="be1space.html">Read the case study →</a>
       </div>
-      <a class="collage" href="be1space.html" aria-label="Be1_Space case study">
-        <span class="checker" style="--c1:#b8c49a;--c2:#f3c9a0"></span>
-        <span class="photo" style="--a:#b8c49a;--b:#f7efe1;background:#0b0f1a url(images/be1/discover.jpg) top center / cover"></span>
-        <span class="vellum">Filter by what matters to you: quiet, WiFi, outlets, NYU discounts.</span>
-        <span class="tape a">WEB APP</span>
-        <span class="tape b">SPRING 2026</span>
+      <a class="hang" href="be1space.html" aria-label="Be1_Space case study">
+        <span class="swing" style="--r:1deg"><span class="print"><img src="images/be1/discover.jpg" alt="Be1_Space discover page with search, filter chips and study spot cards" loading="lazy"></span><span class="mini"><img src="images/be1/store.jpg" alt="A study spot detail page" loading="lazy"></span></span>
+        <span class="chip" style="left:-3%;top:62px;background:var(--sage);color:var(--olive);transform:rotate(-6deg)">TECH@NYU</span><span class="washi" style="right:8%;bottom:13%;width:78px;background:rgba(243,201,160,.75);transform:rotate(7deg)"></span>
+        <span class="fig">fig. 02 — discover page + a spot page</span>
       </a>
     </article>
-
-    <article class="feature">
-      <div class="feature-text">
-        <p class="num">03</p>
-        <h3 class="script">Forme</h3>
-        <p class="script-sub">a crochet quiz</p>
-        <p class="body">A personality quiz that matches you with a crochet project you will actually finish, with a 3D preview and the full pattern.</p>
-        <p class="meta">Solo · UX, coding · Node.js, Express, 3D models</p>
-        <a class="more" href="forme.html">Read the case study <span>→</span></a>
+    <article class="entry">
+      <div>
+        <p class="no">No. 03</p>
+        <h3><a href="forme.html">Forme</a></h3>
+        <p class="sub">a crochet quiz</p>
+        <p class="desc">A personality quiz that matches you with a crochet project you will actually enjoy making, with a 3D preview and the full pattern.</p>
+        <dl class="fields"><div><dt>Role</dt><dd>Design and code, solo</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Type</dt><dd>Code · Quiz</dd></div></dl>
+        <a class="more" href="forme.html">Read the case study →</a>
       </div>
-      <a class="collage" href="forme.html" aria-label="Forme case study">
-        <span class="checker" style="--c1:#f3c9a0;--c2:#9c8bc4"></span>
-        <span class="photo" style="--a:#9c8bc4;--b:#f3c9a0">Forme quiz screens go here</span>
-        <span class="vellum">Four results on two simple scales: playful or cozy, detailed or simple.</span>
-        <span class="tape a">QUIZ</span>
-        <span class="tape b">3D PREVIEW</span>
+      <a class="hang" href="forme.html" aria-label="Forme case study">
+        <span class="swing" style="--r:-0.6deg"><span class="print empty">screens coming soon</span></span>
+        <span class="washi" style="left:40%;top:36px;width:90px;background:rgba(200,255,60,.55);transform:rotate(-3deg)"></span>
+        <span class="fig">fig. 03 — quiz + 3D result</span>
       </a>
     </article>
   </section>
