@@ -97,13 +97,6 @@
     transform: translate(14px, -50%) rotate(-2deg); opacity: 0; transition: opacity .2s; }
   .lang.on { opacity: 1; }
 
-  /* the notes after the cover */
-  .story { position: relative; z-index: 3; padding: 4rem 4vw 8rem; display: grid; grid-template-columns: repeat(2, minmax(0, 26rem)); gap: 3rem 4rem; justify-content: center; }
-  .story .note { position: relative; max-width: 26rem; font-family: "Newsreader", serif; font-size: 1.3rem; line-height: 1.45; padding: 1.1rem 1.3rem 1.2rem; background: var(--paper);
-    box-shadow: 8px 14px 20px rgba(60,40,20,.10); opacity: 0; transform: translateY(24px) rotate(var(--r)); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-  .story .note.on { opacity: 1; transform: rotate(var(--r)); }
-  .story .note::before { content: ""; position: absolute; top: -10px; left: 1.2rem; width: 64px; height: 20px; background: rgba(156,139,196,.5); transform: rotate(-4deg); }
-  .story .note:nth-child(2) { margin-top: 5rem; } .story .note:nth-child(2)::before { background: rgba(200,255,60,.6); left: auto; right: 1.4rem; transform: rotate(5deg); }
 
   @media (max-width: 860px) {
     .hdr > span:nth-child(2) { display: none; }
@@ -113,11 +106,8 @@
     .left { position: relative; left: auto; top: auto; width: auto; padding: 38vh 5vw 3rem; }
     .cover { min-height: auto; }
     .deco-desk { display: none; }
-    .story { grid-template-columns: 1fr; }
     .tag, .tagline { display: none; }
-    .story .note:nth-child(2) { margin-top: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .story .note { transition: none; } }
 
   /* ---------- selected work: catalog entries ---------- */
   .work { position: relative; z-index: 5; padding: 2rem 4vw 4rem;
@@ -157,22 +147,38 @@
   .chip { position: absolute; padding: 6px 14px; border-radius: 40px; border: 2px solid #fff; font: 600 11px "Hanken Grotesk"; letter-spacing: .12em; box-shadow: 0 3px 6px rgba(0,0,0,.12); }
   @media (max-width: 860px) { .entry { grid-template-columns: 1fr; } .mini { bottom: -8%; } .work-head span { display: none; } .fig { margin-top: 34px; font-size: 19px; } }
 
-  /* about */
-  .about { position: relative; z-index: 5; background: var(--cream); padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 6vw, 5rem); }
-  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .portrait { aspect-ratio: 4 / 5; background: #e9dfd0; border: 10px solid #fff; box-shadow: 0 18px 30px -18px rgba(44,42,36,0.5); transform: rotate(-2deg); display: grid; place-items: center; color: rgba(44,42,36,0.5); font-size: 0.875rem; }
-  .about .body { font-family: "Newsreader", serif; font-size: 1.15rem; line-height: 1.65; max-width: 44ch; }
-  .skills { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .skills li { font-size: 0.8125rem; padding: 0.3rem 0.7rem; background: rgba(156,139,196,0.18); border-radius: 999px; }
+  /* ---------- about ---------- */
+  .about { position: relative; z-index: 5; padding: 2rem 4vw 5rem; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; padding-top: clamp(3rem, 6vw, 5rem); }
+  .portrait { position: relative; padding-top: 44px; }
+  .portrait::before { content: ""; position: absolute; left: -4%; right: -4%; top: 0; height: 4px; border-radius: 2px; background: linear-gradient(#a49a88, #7d7466); box-shadow: 0 2px 3px rgba(0,0,0,.15); }
+  .portrait .swing { --r: -1.6deg; }
+  .portrait .print img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+  .portrait:hover .swing { animation: swing 2.4s var(--ease); }
+  .about h2 { margin: 0 0 4px; font: 400 clamp(44px, 5vw, 68px)/1 Newsreader, serif; }
+  .about .sub { font: 26px Caveat, cursive; color: var(--indigo); margin: 0 0 20px; }
+  .about .desc { font: 18px/1.65 Newsreader, serif; max-width: 34em; margin: 0 0 16px; }
+  .toolbox { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .toolbox b { display: block; font: 600 10.5px "Hanken Grotesk"; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); margin-bottom: 10px; }
+  .toolbox span { display: inline-block; margin: 0 6px 8px 0; padding: 5px 10px; background: var(--paper); font: 14px "Courier Prime", monospace; box-shadow: 3px 5px 8px rgba(60,40,20,.10); transform: rotate(var(--t, -1deg)); }
+  .toolbox span:nth-child(odd) { --t: 1.2deg; }
   .todo { background: rgba(200,255,60,0.5); font-family: "Hanken Grotesk", sans-serif; font-size: 0.85em; }
-  /* contact */
-  .contact { position: relative; z-index: 5; background: var(--cream); text-align: center; padding: 4rem 1rem 3rem; border-top: 1px solid rgba(44,42,36,0.08); }
-  .contact .script { font-family: "Allura", cursive; font-size: clamp(3.5rem, 8vw, 5.5rem); color: var(--indigo); margin: 0 0 1rem; }
-  .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin: 0 0 2.5rem; }
-  .contact .links a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--neon), var(--neon)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s var(--ease); }
-  .contact .links a:hover { background-size: 100% 3px; }
-  .contact .fine { font-size: 0.8125rem; color: rgba(44,42,36,0.55); margin: 0; }
-  @media (max-width: 760px) { .about-inner { grid-template-columns: 1fr; } }
+
+  /* ---------- contact / colophon ---------- */
+  .contact { position: relative; z-index: 5; padding: 1rem 4vw 2.5rem; }
+  .contact-in { border-top: 1px solid var(--ink); padding-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+  .contact h2 { margin: 0; font: 400 clamp(72px, 10vw, 140px)/.9 Allura, cursive; color: var(--indigo); }
+  .contact .lede { font: 18px/1.6 Newsreader, serif; margin: 12px 0 26px; max-width: 30em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 14px; }
+  .tags a { position: relative; padding: 9px 16px 9px 28px; background: var(--paper); font: 600 13px "Hanken Grotesk"; letter-spacing: .06em; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,.10);
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); transform: rotate(var(--t, -1.5deg)); transition: transform .5s var(--ease), background .3s; }
+  .tags a::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: #d8cfbf; }
+  .tags a:nth-child(even) { --t: 1.5deg; }
+  .tags a:hover { background: var(--neon); transform: rotate(0) translateY(-3px); }
+  .colophon { margin-top: clamp(3rem, 6vw, 5rem); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--ink); padding-top: 14px;
+    font: 600 10.5px "Hanken Grotesk"; letter-spacing: .14em; text-transform: uppercase; color: #7d7466; }
+  .contact .postage { transform: rotate(6deg); }
+  @media (max-width: 860px) { .about-grid, .contact-in { grid-template-columns: 1fr; } .toolbox { grid-template-columns: 1fr 1fr; } .contact .postage { display: none; } }
   @media (max-width: 760px) {
     .label { display: none; }
     .hero { padding-bottom: 8vh; }
@@ -223,10 +229,6 @@
   <div class="grain"></div>
 </section>
 
-<main class="story" id="story">
-  <p class="note" style="--r:-1.5deg">The strips come from my sculpture <i>Tower of Heaven</i>. Each one says the same sentence from Genesis 11, in a different language. In the story, people stopped understanding each other, and the tower was never finished.</p>
-  <p class="note" style="--r:1.2deg">I see design as the opposite of Babel: helping people and tools understand each other, with less friction.</p>
-</main>
 
   <section class="work" id="work">
     <header class="work-head"><h2>Selected work</h2><span>Contents · 3 entries</span></header>
@@ -278,29 +280,48 @@
   </section>
 
   <section class="about" id="about">
-    <div class="about-inner">
-      <div class="portrait">Your photo</div>
+    <header class="work-head"><span style="font:400 clamp(34px,3.4vw,46px) Newsreader,serif;letter-spacing:0;text-transform:none">About</span><span>No. 04 · The designer</span></header>
+    <div class="about-grid">
+      <div class="portrait">
+        <span class="swing"><span class="print"><img src="images/me-about.jpg" alt="Irene on a sunny street, looking down and smiling" loading="lazy"></span></span>
+        <span class="washi" style="left:8%;top:62px;width:84px;background:rgba(243,201,160,.75);transform:rotate(-8deg)"></span>
+        <span class="fig">fig. 04 — me, somewhere sunny</span>
+      </div>
       <div>
-        <p class="kicker">About</p>
-        <h2 class="sec-title">Hi, I’m Irene.</h2>
-        <p class="body">I study Interactive Media Arts at NYU Tisch. I like the moment when something new also feels easy, so I design in Figma, build in code, and sometimes make things you can touch.</p>
-        <p class="body">Before this I designed onboarding at a startup and helped run user studies in a research lab. <span class="todo">[Write 1–2 more lines in your own words.]</span></p>
-        <ul class="skills">
-          <li>Figma</li><li>Prototyping</li><li>User research</li><li>React</li><li>Next.js</li><li>Three.js</li><li>p5.js</li><li>Arduino</li><li>Unity</li>
-        </ul>
+        <h2>Hi, I’m Irene.</h2>
+        <p class="sub">product designer &amp; creative technologist</p>
+        <p class="desc">I study Interactive Media Arts at NYU Tisch. I like the moment when something new also feels easy, so I design in Figma, build in code, and sometimes make things you can touch.</p>
+        <p class="desc">The paper strips at the top of this page come from my first installation, <i>Tower of Heaven</i>. It is still how I think about design: helping people and tools understand each other, with less friction.</p>
+        <dl class="fields">
+          <div><dt>Studying</dt><dd>BFA Interactive Media Arts, NYU Tisch</dd></div>
+          <div><dt>Graduating</dt><dd>Spring 2028</dd></div>
+          <div><dt>Before</dt><dd>Design intern, Sinfonik · Research assistant, NYU CREATE Lab</dd></div>
+          <div><dt>Based in</dt><dd>Brooklyn, NY</dd></div>
+        </dl>
+        <div class="toolbox">
+          <div><b>Design</b><span>Figma</span><span>Prototyping</span><span>User research</span><span>Adobe CC</span></div>
+          <div><b>Build</b><span>React</span><span>Next.js</span><span>Three.js</span><span>p5.js</span></div>
+          <div><b>Make</b><span>Arduino</span><span>Unity</span><span>AR / VR</span><span>Installations</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <footer class="contact" id="contact">
-    <p class="script">Say hello</p>
-    <p class="links">
-      <a href="mailto:sl11551@nyu.edu">sl11551@nyu.edu</a>
-      <a href="#" class="todo-link">LinkedIn</a>
-      <a href="https://github.com/irene23311">GitHub</a>
-      <a href="#" class="todo-link" id="resume">Resume (PDF)</a>
-    </p>
-    <p class="fine">Designed and coded by Irene Liang, 2026</p>
+    <div class="contact-in">
+      <div>
+        <h2>Say hello</h2>
+        <p class="lede">I’m looking for a product design or creative technology internship for Summer 2027. I would love to hear from you.</p>
+        <nav class="tags" aria-label="Contact">
+          <a href="mailto:sl11551@nyu.edu">sl11551@nyu.edu</a>
+          <a href="#" class="todo-link">LinkedIn</a>
+          <a href="https://github.com/irene23311">GitHub</a>
+          <a href="#" class="todo-link" id="resume">Resume (PDF)</a>
+        </nav>
+      </div>
+      <div class="postage" aria-hidden="true">il</div>
+    </div>
+    <div class="colophon"><span>Designed and coded by Irene Liang</span><span>Set in Newsreader, Courier Prime &amp; Caveat</span><span>Brooklyn, 2026</span></div>
   </footer>
 
 <script>
@@ -406,7 +427,6 @@
   const named = [document.getElementById("namestrip"), document.getElementById("introstrip")].map((el, i) => ({ el, base: i ? 1.1 : -1.6, a: 0, v: 0 }));
   document.querySelector(".left").addEventListener("pointermove", (e) => { named.forEach((n) => (n.v += Math.max(-0.08, Math.min(0.08, e.movementX * 0.0015)))); });
 
-  const notes = [...document.querySelectorAll(".story .note")];
   let t0 = performance.now();
   function frame(now) {
     const t = (now - t0) / 1000;
@@ -424,8 +444,6 @@
       s.el.style.opacity = 1 - f * 0.8;
     }
     for (const n of named) { n.v += (0 - n.a) * 0.02; n.v *= 0.94; n.a += n.v; n.el.style.transform = `rotate(${n.base + n.a}deg)`; }
-    const sr = document.getElementById("story").getBoundingClientRect();
-    notes.forEach((n, i) => n.classList.toggle("on", sr.top < innerHeight * (0.75 - i * 0.08)));
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
