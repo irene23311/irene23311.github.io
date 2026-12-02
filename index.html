@@ -56,8 +56,7 @@
   .strip .paper { height: 100%; overflow: hidden; box-shadow: 5px 10px 14px rgba(60,40,20,.10); transition: box-shadow .3s; }
   .strip.cord .paper { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 2px, rgba(0,0,0,.04) 2px 4px); }
   .strip i { display: block; writing-mode: vertical-rl; font: 400 13px Newsreader, serif; font-style: normal; padding: 7px 4px; white-space: nowrap; }
-  .strip.pick .paper { box-shadow: 0 0 0 2px var(--neon), 8px 16px 20px rgba(60,40,20,.18); }
-  .tag { position: absolute; left: 50%; bottom: -46px; white-space: nowrap; padding: 8px 14px 8px 26px; background: var(--paper); font: 19px Caveat, cursive;
+    .tag { position: absolute; left: 50%; bottom: -46px; white-space: nowrap; padding: 8px 14px 8px 26px; background: var(--paper); font: 19px Caveat, cursive;
     box-shadow: 0 4px 8px rgba(0,0,0,.12); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); transform: translateX(-12px) rotate(4deg); }
   .tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: #d8cfbf; }
   .tagline { position: absolute; left: 50%; bottom: -14px; width: 1px; height: 14px; background: #b5ab98; }
@@ -67,7 +66,16 @@
   .star { width: 64px; height: 64px; background: var(--neon); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); transition: transform .8s var(--ease); }
   .star:hover { transform: rotate(80deg) scale(1.1); }
   .oval { padding: 7px 15px; border-radius: 40px; background: var(--sage); border: 2px solid #fff; font: 600 11.5px "Hanken Grotesk"; letter-spacing: .12em; color: var(--olive); box-shadow: 0 3px 6px rgba(0,0,0,.12); }
-  .postage { width: 84px; height: 102px; background: var(--lavender); border: 6px dotted #fff; outline: 4px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.18); display: grid; place-items: center; color: #fff; font: 40px Allura; }
+  .postage { box-sizing: border-box; width: 84px; height: 102px; background: var(--lavender); border: 6px dotted #fff; outline: 4px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.18); display: grid; place-items: center; color: #fff; font: 40px Allura; }
+  .flip { width: 84px; height: 102px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 600px; transform: rotate(-7deg); transition: transform .5s var(--ease); }
+  .flip:hover { transform: rotate(-3deg) translateY(-4px); }
+  .flip:focus-visible { outline: 2px solid var(--indigo); outline-offset: 8px; }
+  .flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s var(--ease); }
+  .flip.on .flip-in { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face.back { transform: rotateY(180deg); background: var(--peach); overflow: hidden; }
+  .face.back img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .face.back em { font: 19px/1.05 Caveat, cursive; font-style: normal; color: #6b3e1e; text-align: center; }
   .avail { margin-top: 18px; font: 500 12px "Hanken Grotesk"; letter-spacing: .08em; color: #7d7466; }
   .avail::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--neon); outline: 1px solid rgba(44,42,36,.25); margin-right: 8px; vertical-align: 1px; }
   .hand { position: absolute; z-index: 5; font: 24px/1.25 Caveat, cursive; color: var(--indigo); }
@@ -182,9 +190,9 @@
     <div class="introstrip" id="introstrip">I’m a product designer &amp; creative technologist. I build experiences that feel <u>new</u>, but never hard to use.</div>
     <nav class="contents" aria-label="Contents">
       <b>Contents <small>Fig. · Type</small></b>
-      <a href="uxpa.html" data-pick="0"><span><span class="dot" style="background:var(--lavender)"></span>01 &nbsp;UXPA NYC</span><em>Client · Web</em></a>
-      <a href="be1space.html" data-pick="1"><span><span class="dot" style="background:var(--indigo)"></span>02 &nbsp;Be1_Space</span><em>Product · App</em></a>
-      <a href="forme.html" data-pick="2"><span><span class="dot" style="background:var(--peach)"></span>03 &nbsp;Forme</span><em>Code · Quiz</em></a>
+      <a href="uxpa.html"><span><span class="dot" style="background:var(--lavender)"></span>01 &nbsp;UXPA NYC</span><em>Client · Web</em></a>
+      <a href="be1space.html"><span><span class="dot" style="background:var(--indigo)"></span>02 &nbsp;Be1_Space</span><em>Product · App</em></a>
+      <a href="forme.html"><span><span class="dot" style="background:var(--peach)"></span>03 &nbsp;Forme</span><em>Code · Quiz</em></a>
       <a href="#about"><span><span class="dot" style="background:var(--sage)"></span>&nbsp;—&nbsp;&nbsp; About me</span><em>p. 28</em></a>
     </nav>
     <p class="avail">Looking for Summer 2027 internships</p>
@@ -195,7 +203,9 @@
 
   <div class="deco-desk">
     <div class="sticker star" style="right:5vw;bottom:15vh;transform:rotate(14deg)"></div>
-    <div class="sticker" style="right:9.5vw;bottom:5vh;transform:rotate(-7deg)"><div class="postage">il</div></div>
+    <button class="sticker flip" id="flip" style="right:9.5vw;bottom:5vh" aria-label="Flip the stamp to see a photo of Irene" aria-pressed="false">
+      <span class="flip-in"><span class="face front postage">il</span><span class="face back postage"><em>hi, it’s me!</em><img src="images/me.jpg" alt="Irene" onerror="this.remove()"></span></span>
+    </button>
     <div class="sticker oval" style="left:31vw;bottom:5vh;transform:rotate(-4deg)">NYU · IMA</div>
     <div class="hand" style="left:39vw;bottom:9vh;transform:rotate(-3deg)">12 languages,<br>one sentence</div>
     <div class="lead" id="lead" style="left:42vw;bottom:calc(9vh + 64px);width:120px;transform:rotate(-62deg)"></div>
@@ -317,12 +327,8 @@
     ["Korean", "또 말하되 자, 성과 대를 쌓아 대 꼭대기를 하늘에 닿게 하여"],
     ["English", "Then they said, Come, let us build ourselves a city, with a tower that reaches to the heavens"],
   ];
-  /* paper colors from the bag; [background, ink, corduroy?] */
-  const CREAM = ["#fdfaf3", "#5a554b", false];
-  const TINTS = [["#e7defa", "#3e3a8c", true], ["#fbe3cc", "#7a4a26", true], ["#e3e8d2", "#4b5530", true], ["#efe8fb", "#3e3a8c", false], ["#fae9d8", "#6b3e1e", false]];
-  /* three strips belong to the three projects in the contents list */
-  const PROJECT = [["#cbbcf0", "#3e3a8c", true], ["#3e3a8c", "#f7efe1", false], ["#f3c9a0", "#6b3e1e", true]];
-  const ACCENT = [["#c8ff3c", "#2c3a08", false], ["#5e6b3a", "#f2ecd8", false]];
+  /* plain paper, with tiny natural differences in tone */
+  const PAPERS = [["#fdfaf3", "#5a554b"], ["#fffdf8", "#5a554b"], ["#faf5ea", "#5a554b"], ["#fbf7ef", "#5a554b"]];
 
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -332,24 +338,20 @@
     curtain.innerHTML = ""; strips.length = 0; seed = 7;
     const W = curtain.clientWidth, H = curtain.clientHeight;
     const n = Math.round(W / 44);
-    const projectAt = [Math.round(n * 0.18), Math.round(n * 0.52), Math.round(n * 0.8)];
-    const accentAt = [Math.round(n * 0.34), Math.round(n * 0.92)];
     let x = 0, i = 0;
     while (x < W - 20) {
       const w = [22, 26, 30, 34][Math.floor(rand() * 4)];
       const mid = 1 - Math.abs((x / W) - 0.5) * 2;
       const h = Math.min(H, H * (0.34 + mid * 0.58) + (rand() - 0.4) * H * 0.18);
-      let col = rand() < 0.38 ? TINTS[Math.floor(rand() * TINTS.length)] : CREAM;
-      const p = projectAt.indexOf(i), a = accentAt.indexOf(i);
-      if (p >= 0) col = PROJECT[p]; else if (a >= 0) col = ACCENT[a];
+      const col = PAPERS[Math.floor(rand() * PAPERS.length)];
       const L = LANGS[i % LANGS.length];
       const el = document.createElement("div");
-      el.className = "strip" + (col[2] ? " cord" : "");
+      el.className = "strip";
       el.style.cssText = `left:${x}px;width:${w}px;height:${h}px`;
       el.innerHTML = `<div class="paper" style="background-color:${col[0]};color:${col[1]}"><i>${L[1]} · ${L[1]} · ${L[1]}</i></div>`;
       if (i === Math.round(n * 0.62)) el.insertAdjacentHTML("beforeend", '<span class="tagline"></span><span class="tag">fig. 1 — Tower of Heaven, paper → code</span>');
       curtain.appendChild(el);
-      strips.push({ el, x, w, h, lang: L[0], a: 0, v: 0, rest: (rand() - 0.5) * 0.9, ph: rand() * 6.28, fq: 0.35 + rand() * 0.3, project: p, drop: 0, dropT: 0, fall: rand() });
+      strips.push({ el, x, w, h, lang: L[0], a: 0, v: 0, rest: (rand() - 0.5) * 0.9, fall: rand() });
       x += w + 6 + rand() * 14; i++;
     }
   }
@@ -379,12 +381,10 @@
   });
   addEventListener("pointerleave", () => { pmx = -1; tag.classList.remove("on"); });
 
-  /* contents: hovering a project lowers its matching strip */
-  document.querySelectorAll(".contents [data-pick]").forEach((a) => {
-    const k = +a.dataset.pick;
-    a.addEventListener("pointerenter", () => strips.forEach((s) => { if (s.project === k) { s.dropT = 1; s.v += 0.3; s.el.classList.add("pick"); } }));
-    a.addEventListener("pointerleave", () => strips.forEach((s) => { if (s.project === k) { s.dropT = 0; s.el.classList.remove("pick"); } }));
-  });
+
+  /* the stamp flips over to show a photo */
+  const flip = document.getElementById("flip");
+  flip.addEventListener("click", () => { const on = flip.classList.toggle("on"); flip.setAttribute("aria-pressed", on); });
 
   /* the name and intro strips sway a little too */
   const named = [document.getElementById("namestrip"), document.getElementById("introstrip")].map((el, i) => ({ el, base: i ? 1.1 : -1.6, a: 0, v: 0 }));
@@ -396,21 +396,17 @@
     const t = (now - t0) / 1000;
     const sc = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.85)));
     for (const s of strips) {
-      // a soft spring back to rest, plus a little air in the room
-      // a breeze that rolls across the curtain from left to right
-      const gust = 0.5 + 0.5 * Math.sin(t * 0.25 - s.x * 0.004);
-      const air = calm ? 0 : (Math.sin(t * s.fq * 2 + s.ph) * 0.35 + Math.sin(t * 0.9 - s.x * 0.012) * 0.25) * (0.6 + gust * 0.6);
-      s.v += (s.rest + air - s.a) * 0.012; s.v *= 0.965; s.a += s.v;
-      s.drop += (s.dropT - s.drop) * 0.12;
+      // still air: the strips only move when the mouse brushes them
+      s.v += (s.rest - s.a) * 0.012; s.v *= 0.965; s.a += s.v;
       // scrolling: the strips come loose and drift down and away
       const f = Math.max(0, sc * 1.4 - s.fall * 0.4);
-      const ty = s.drop * 28 + f * f * (260 + s.fall * 420);
+      const ty = f * f * (260 + s.fall * 420);
       const rot = s.a + f * (s.fall - 0.5) * 70;
       // the free end lags a little behind, so the paper bends instead of swinging like a stick
       s.el.style.transform = `translateY(${ty}px) rotate(${rot}deg) skewX(${(-s.v * 6).toFixed(3)}deg)`;
       s.el.style.opacity = 1 - f * 0.8;
     }
-    for (const n of named) { n.v += (Math.sin(t * 0.5 + n.base) * 0.15 - n.a) * 0.02; n.v *= 0.94; n.a += n.v; n.el.style.transform = `rotate(${n.base + n.a}deg)`; }
+    for (const n of named) { n.v += (0 - n.a) * 0.02; n.v *= 0.94; n.a += n.v; n.el.style.transform = `rotate(${n.base + n.a}deg)`; }
     const sr = document.getElementById("story").getBoundingClientRect();
     notes.forEach((n, i) => n.classList.toggle("on", sr.top < innerHeight * (0.75 - i * 0.08)));
     requestAnimationFrame(frame);
