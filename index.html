@@ -55,8 +55,12 @@
   .strip { position: absolute; top: 0; transform-origin: 50% 0; will-change: transform; }
   .strip .paper { height: 100%; overflow: hidden; box-shadow: 5px 10px 14px rgba(60,40,20,.10); transition: box-shadow .3s; }
   .strip.cord .paper { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 2px, rgba(0,0,0,.04) 2px 4px); }
-  .strip i { display: block; writing-mode: vertical-rl; font: 400 13px Newsreader, serif; font-style: normal; padding: 7px 4px; white-space: nowrap; }
-    .tag { position: absolute; left: 50%; bottom: -46px; white-space: nowrap; padding: 8px 14px 8px 26px; background: var(--paper); font: 19px Caveat, cursive;
+  .strip i { animation: roll linear infinite; animation-play-state: paused;
+    display: block; writing-mode: vertical-rl; font: 400 13px Newsreader, serif; font-style: normal; padding: 7px 4px; white-space: nowrap; }
+    .strip.read i { animation-play-state: running; }
+  @keyframes roll { to { transform: translateY(calc(-1 * var(--seg))); } }
+  @media (prefers-reduced-motion: reduce) { .strip i { animation: none; } }
+  .tag { position: absolute; left: 50%; bottom: -46px; white-space: nowrap; padding: 8px 14px 8px 26px; background: var(--paper); font: 19px Caveat, cursive;
     box-shadow: 0 4px 8px rgba(0,0,0,.12); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); transform: translateX(-12px) rotate(4deg); }
   .tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: #d8cfbf; }
   .tagline { position: absolute; left: 50%; bottom: -14px; width: 1px; height: 14px; background: #b5ab98; }
@@ -348,10 +352,13 @@
       const el = document.createElement("div");
       el.className = "strip";
       el.style.cssText = `left:${x}px;width:${w}px;height:${h}px`;
-      el.innerHTML = `<div class="paper" style="background-color:${col[0]};color:${col[1]}"><i>${L[1]} · ${L[1]} · ${L[1]}</i></div>`;
+      el.innerHTML = `<div class="paper" style="background-color:${col[0]};color:${col[1]}"><i><span>${L[1]} · </span><span>${L[1]} · </span><span>${L[1]} · </span></i></div>`;
       if (i === Math.round(n * 0.62)) el.insertAdjacentHTML("beforeend", '<span class="tagline"></span><span class="tag">fig. 1 — Tower of Heaven, paper → code</span>');
       curtain.appendChild(el);
-      strips.push({ el, x, w, h, lang: L[0], a: 0, v: 0, rest: (rand() - 0.5) * 0.9, fall: rand() });
+      const run = el.querySelector("i"), seg = run.firstElementChild.offsetHeight;
+      run.style.setProperty("--seg", seg + "px");
+      run.style.animationDuration = Math.max(6, seg / 38) + "s";
+      strips.push({ el, run, x, w, h, lang: L[0], a: 0, v: 0, rest: (rand() - 0.5) * 0.9, fall: rand() });
       x += w + 6 + rand() * 14; i++;
     }
   }
@@ -375,11 +382,13 @@
       }
     }
     pmx = x; mx = e.clientX; my = e.clientY;
+    // the strip under the mouse scrolls its sentence so you can read all of it
+    strips.forEach((s, k) => s.el.classList.toggle("read", k === hover && scrollY < innerHeight * 0.4));
     if (hover >= 0 && scrollY < innerHeight * 0.4) {
       tag.textContent = strips[hover].lang; tag.style.left = mx + "px"; tag.style.top = my + "px"; tag.classList.add("on");
     } else tag.classList.remove("on");
   });
-  addEventListener("pointerleave", () => { pmx = -1; tag.classList.remove("on"); });
+  addEventListener("pointerleave", () => { pmx = -1; tag.classList.remove("on"); strips.forEach((s) => s.el.classList.remove("read")); });
 
 
   /* the stamp flips over to show a photo */
