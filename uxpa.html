@@ -6,39 +6,44 @@
 <title>UXPA NYC | Irene Liang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat&family=Courier+Prime&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 </head>
 <body>
-<header class="bar">
-  <a class="logo" href="index.html" aria-label="Irene Liang, home">il</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <a class="home" href="index.html">Irene Liang<span class="pf"> — Portfolio</span></a>
+  <span class="mid">No. 01 &nbsp;·&nbsp; Client · Web</span>
   <nav><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="Irene_Liang_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
 </header>
 <main class="wrap">
-  <div class="hero">
-    <p class="kicker">Client project · Fall 2026</p>
-    <h1 class="title">UXPA NYC</h1>
-    <p class="lede">A redesign of the official website for UXPA NYC, a professional UX community, plus Instagram templates that help bring more people to its events.</p>
-    <dl class="facts">
-    <div><dt>My role</dt><dd>Designer and front-end developer</dd></div>
-    <div><dt>Team</dt><dd>4 people</dd></div>
-    <div><dt>Time</dt><dd>Fall 2026</dd></div>
-    <div><dt>Tools</dt><dd>Figma, HTML/CSS/JS, GitHub</dd></div>
-    <div><dt>Live site</dt><dd><a href="https://shingwh1.github.io/uxpa-nyc/v2/" target="_blank" rel="noopener">shingwh1.github.io/uxpa-nyc ↗</a></dd></div>
-    </dl>
-  </div>
-
-  <div class="cover-img trio">
-    <img src="images/uxpa/template-light.jpg" alt="Light Instagram template for a UX Bingo happy hour, with date, time and place in a clean table">
-    <img src="images/uxpa/template-date.jpg" alt="Dark blue template with a large calendar date and a pixel pattern">
-    <img src="images/uxpa/template-frame.jpg" alt="Template with a white card inside a blue-to-green pixel frame">
-  </div>
+  <article class="entry">
+    <div>
+      <a class="back" href="index.html#work">← Contents</a>
+      <p class="no">No. 01</p>
+      <h1>UXPA NYC</h1>
+      <p class="sub">a website for a UX community</p>
+      <p class="lede">A redesign of the official website for UXPA NYC, a professional UX community, plus Instagram templates that help bring more people to its events.</p>
+      <dl class="fields">
+        <div><dt>My role</dt><dd>Designer and front-end developer</dd></div>
+        <div><dt>Team</dt><dd>4 people</dd></div>
+        <div><dt>Year</dt><dd>Fall 2026</dd></div>
+        <div><dt>Tools</dt><dd>Figma, HTML/CSS/JS, GitHub</dd></div>
+        <div><dt>Live site</dt><dd><a href="https://shingwh1.github.io/uxpa-nyc/v2/" target="_blank" rel="noopener">shingwh1.github.io/uxpa-nyc ↗</a></dd></div>
+      </dl>
+    </div>
+    <div class="hang">
+      <span class="swing" style="--r:-1deg"><span class="print"><img src="images/uxpa/new-home.jpg" alt="The new UXPA NYC homepage with a green-to-blue pixel header"></span><span class="mini"><img src="images/uxpa/template-date.jpg" alt="An Instagram event template with a large calendar date"></span></span>
+      <span class="star" style="right:-4%;top:30px" aria-hidden="true"></span><span class="washi" style="right:6%;bottom:12%;width:78px;background:rgba(156,139,196,.5);transform:rotate(-8deg)"></span>
+      <span class="fig">the new homepage + an event template</span>
+    </div>
+  </article>
 
   <section class="part">
     <h2><small>01</small>The problem</h2>
     <div>
       <p>UXPA NYC asked our team to redesign its official website. The old site had not been updated in a long time and looked out of date. For a community of UX designers, it also felt too corporate, more like a template than a place for designers.</p>
-      <figure class="pic"><a href="images/uxpa/old-home.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/old-home.jpg" alt="The old UXPA NYC homepage: a centered title, a paragraph of text and an event photo" loading="lazy"></a><figcaption>Before: the old homepage. A centered title, a bold paragraph, and nothing that says what to do next.</figcaption></figure>
+      <figure class="pic taped"><a href="images/uxpa/old-home.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/old-home.jpg" alt="The old UXPA NYC homepage: a centered title, a paragraph of text and an event photo" loading="lazy"></a><figcaption>Before: the old homepage. A centered title, a bold paragraph, and nothing that says what to do next.</figcaption></figure>
       <ul>
         <li>Every section looked the same, so nothing stood out.</li>
         <li>Events got one small card, even though they matter most.</li>
@@ -55,7 +60,7 @@
         <li>One said it “feels corporate, not in a good way”. They expected a UX group’s site to be more interactive.</li>
         <li>Some pages could only be found in the footer, and it was unclear how membership, mentorship and volunteering were different.</li>
       </ul>
-      <div class="vellum">Our direction: more playful, and shorter pages.</div>
+      <div class="vellum">Our direction: more <u>playful</u>, and shorter pages.</div>
     </div>
   </section>
   <section class="part">
@@ -64,7 +69,7 @@
       <p>We grouped membership, volunteering and mentorship under one <b>Get Involved</b> menu, moved every FAQ to one place, and brought the hidden footer pages back into the main menu.</p>
       <div class="grid2">
         <figure class="pic"><a href="images/uxpa/sitemap-before.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/sitemap-before.jpg" alt="Old sitemap with eight menu items and five pages only reachable from the footer" loading="lazy"></a><figcaption>Before: eight menu items, five pages hidden in the footer.</figcaption></figure>
-        <figure class="pic"><a href="images/uxpa/sitemap-after.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/sitemap-after.jpg" alt="New sitemap with About, Get Involved, Events, Sponsors and FAQ" loading="lazy"></a><figcaption>After: clearer groups and fewer top-level choices.</figcaption></figure>
+        <figure class="pic taped peach"><a href="images/uxpa/sitemap-after.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/sitemap-after.jpg" alt="New sitemap with About, Get Involved, Events, Sponsors and FAQ" loading="lazy"></a><figcaption>After: clearer groups and fewer top-level choices.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -74,9 +79,9 @@
       <p>The page tells UXPA NYC’s story as you scroll: a pixel pattern from the logo opens the page, upcoming events stack up like cards, and photos and numbers show how big the community is. The client especially loved these scrollytelling animations.</p>
       <div class="grid2">
         <figure class="pic"><a href="images/uxpa/lofi-home.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/lofi-home.jpg" alt="Low-fidelity wireframe of the new homepage" loading="lazy"></a><figcaption>Lo-fi wireframe</figcaption></figure>
-        <figure class="pic"><a href="images/uxpa/new-home.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/new-home.jpg" alt="The finished homepage with a green-to-blue pixel header and a large UXPA NYC title" loading="lazy"></a><figcaption>Final homepage</figcaption></figure>
+        <figure class="pic taped neon"><a href="images/uxpa/new-home.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/new-home.jpg" alt="The finished homepage with a green-to-blue pixel header and a large UXPA NYC title" loading="lazy"></a><figcaption>Final homepage</figcaption></figure>
       </div>
-      <figure class="clip"><video src="images/uxpa/site-scroll.mp4" poster="images/uxpa/site-scroll.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the UXPA NYC website from top to bottom"></video><figcaption>The full page, scrolled from top to bottom.</figcaption></figure>
+      <figure class="clip taped"><video src="images/uxpa/site-scroll.mp4" poster="images/uxpa/site-scroll.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the UXPA NYC website from top to bottom"></video><figcaption>The full page, scrolled from top to bottom.</figcaption></figure>
       <div class="grid2">
         <figure class="clip"><video src="images/uxpa/sponsors.mp4" poster="images/uxpa/sponsors.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sponsor logos scrolling across the page"></video><figcaption>Built by me: the sponsor strip scrolls on its own.</figcaption></figure>
         <figure class="clip"><video src="images/uxpa/impact.mp4" poster="images/uxpa/impact.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Numbers counting up as the section comes into view"></video><figcaption>Built by me: the numbers count up when you reach them.</figcaption></figure>
@@ -87,9 +92,10 @@
     <h2><small>05</small>Instagram templates</h2>
     <div>
       <p>To bring more people to events, I designed templates the team can reuse for every new event. They have no headshots, just the title, time, date and place, so a post takes minutes. I explored three directions with the brand’s pixel pattern: a clean table, a big calendar date, and a pixel frame.</p>
-      <div class="grid2">
-        <img class="shot-img" src="images/uxpa/template-light.jpg" alt="Light template, close up" loading="lazy">
-        <img class="shot-img" src="images/uxpa/template-date.jpg" alt="Calendar date template, close up" loading="lazy">
+      <div class="grid3">
+        <figure class="pic"><a href="images/uxpa/template-light.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/template-light.jpg" alt="Light Instagram template for a UX Bingo happy hour, with date, time and place in a clean table" loading="lazy"></a><figcaption>a clean table</figcaption></figure>
+        <figure class="pic taped"><a href="images/uxpa/template-date.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/template-date.jpg" alt="Dark blue template with a large calendar date and a pixel pattern" loading="lazy"></a><figcaption>a big calendar date</figcaption></figure>
+        <figure class="pic"><a href="images/uxpa/template-frame.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/uxpa/template-frame.jpg" alt="Template with a white card inside a blue-to-green pixel frame" loading="lazy"></a><figcaption>a pixel frame</figcaption></figure>
       </div>
     </div>
   </section>
@@ -107,15 +113,15 @@
     <h2><small>07</small>Outcome</h2>
     <div>
       <p>The client loved the new site, especially the scrollytelling animations, and plans to use our website and templates going forward.</p>
-      <p>Working with a real client taught me to explain design choices in their language, not mine.</p>
+      <div class="vellum">Working with a real client taught me to explain design choices in <u>their</u> language, not mine.</div>
     </div>
   </section>
 
   <nav class="next" aria-label="Next project">
-    <span>Next project</span>
-    <a href="be1space.html">Be1_Space →</a>
+    <span>Next entry</span>
+    <a href="be1space.html"><span><strong>Be1_Space</strong></span><em>No. 02 — find your space to study →</em></a>
   </nav>
 </main>
-<footer>Designed and coded by Irene Liang, 2026</footer>
+<footer class="colophon"><span>Designed and coded by Irene Liang</span><span>No. 01 · UXPA NYC</span><span>Brooklyn, 2026</span></footer>
 </body>
 </html>
