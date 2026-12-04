@@ -26,37 +26,54 @@
       <p class="lede">A personality quiz that matches you with a crochet project you will actually enjoy making, with a 3D preview and the full pattern.</p>
       <dl class="fields">
         <div><dt>My role</dt><dd>Designer and developer (solo)</dd></div>
-        <div><dt>Year</dt><dd><span class="todo">when?</span></dd></div>
+        <div><dt>Year</dt><dd>Spring 2026, Networked Media</dd></div>
         <div><dt>Tools</dt><dd>Node.js, Express, EJS, model-viewer, Tripo3D</dd></div>
+        <div><dt>Live site</dt><dd><a href="forme-app/" target="_blank" rel="noopener">Try the quiz ↗</a></dd></div>
       </dl>
     </div>
     <div class="hang">
-      <span class="swing" style="--r:-0.6deg"><span class="print"><span class="empty">quiz question + result screen<br>coming soon</span></span></span>
-      <span class="washi" style="left:40%;top:36px;width:90px;background:rgba(200,255,60,.55);transform:rotate(-3deg)"></span>
-      <span class="fig">quiz + 3D result</span>
+      <span class="swing" style="--r:-0.6deg"><span class="print"><img src="images/forme/gallery-wide.jpg" alt="Forme gallery with the four beginner patterns as 3D models"></span><span class="mini"><span class="washi" style="left:50%;top:-11px;width:62px;margin-left:-31px;background:rgba(200,255,60,.6);transform:rotate(-5deg)"></span><img src="images/forme/result.jpg" alt="A quiz result: The Black Cat Keychain"></span></span>
+      <span class="star" style="right:-4%;top:30px" aria-hidden="true"></span>
+      <span class="fig">four beginner patterns + a quiz result</span>
     </div>
   </article>
 
   <section class="part">
     <h2><small>01</small>The problem</h2>
     <div>
-      <p><span class="todo">Why do beginners give up on crochet? e.g. they pick a project that is too hard, or not their style.</span></p>
+      <p>When I was learning to crochet, most pattern websites felt overwhelming. You dig through cluttered pages just to find the pattern, which is the reason you came in the first place.</p>
+      <p>Then there is a second wall: patterns are written in abbreviations like <i>sc</i>, <i>inc</i> and <i>dc</i>, so beginners have to learn a code before they can make anything. And most sites are English only.</p>
+      <div class="vellum">Make crochet patterns easy to <u>find</u>, <u>read</u> and <u>follow</u>, in more than one language.</div>
     </div>
   </section>
   <section class="part">
     <h2><small>02</small>The idea</h2>
     <div>
-      <p>The quiz places you on two simple scales, playful or cozy, and detailed or simple. That gives four results, and each one is a real crochet item: a tomato keychain, a USB drive cover, a beer mug and a big-eyed cat.</p>
-      <figure class="pic taped"><div class="empty">the two scales and four results</div><figcaption>Diagram: two scales, four results</figcaption></figure>
+      <p>Instead of a long list to search, Forme starts with six quick questions. Each answer moves you on three traits: playful, cozy and detail. Playful or cozy decides your side, and how much you like details decides the project. That gives four results, each a real beginner project.</p>
+      <div class="quad" role="img" aria-label="A 2 by 2 grid. Playful and detailed: strawberry keychain. Playful and simple: little creature. Cozy and detailed: black cat keychain. Cozy and simple: beer mug.">
+        <div class="quad-x"><span>Playful</span><span>Cozy</span></div>
+        <div class="quad-y"><span>More detail</span><span>Simpler</span></div>
+        <div class="quad-grid">
+          <div class="quad-cell"><img src="images/forme/m-strawberry.jpg" alt=""><b>strawberry keychain</b></div>
+          <div class="quad-cell"><img src="images/forme/m-cat.jpg" alt=""><b>black cat keychain</b></div>
+          <div class="quad-cell"><img src="images/forme/m-creature.jpg" alt=""><b>the little creature</b></div>
+          <div class="quad-cell"><img src="images/forme/m-mug.jpg" alt=""><b>beer mug</b></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <figure class="pic taped"><img src="images/forme/quiz.jpg" alt="A quiz question: Your ideal Saturday looks like… with four answers, one selected" loading="lazy"><figcaption>One question at a time, nothing else on the screen.</figcaption></figure>
+        <figure class="pic"><img src="images/forme/result.jpg" alt="Result screen with the black cat keychain in 3D" loading="lazy"><figcaption>Your result, in 3D, with why it fits you.</figcaption></figure>
+      </div>
     </div>
   </section>
   <section class="part">
     <h2><small>03</small>Process</h2>
     <div>
-      <p>Forme started as “Stitchotype”, a p5.js prototype with six pattern types. I simplified it to four results so the quiz is quicker and the results are easier to understand, then rebuilt it to match my wireframes.</p>
+      <p>In March, the first version was a simple site for sharing patterns, sorted into bags, scarves and accessories, with a form to upload your own. It worked, but a beginner still had to decide what to make, and that is the hardest part.</p>
+      <p>So I rebuilt the start of the site as a short quiz that picks a first project for you, and kept the results to four so they are quick to understand.</p>
       <div class="grid2">
-        <figure class="pic"><div class="empty tall">early p5.js prototype</div><figcaption>Stitchotype, the first prototype</figcaption></figure>
-        <figure class="pic taped peach"><div class="empty tall">wireframes</div><figcaption>Wireframes</figcaption></figure>
+        <figure class="pic"><a href="images/forme/early-landing.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/forme/early-landing.jpg" alt="Early version of the site: category links for bag, scarf and accessories, with crochet photos and an Enter button" loading="lazy"></a><figcaption>Before (March): browse by category.</figcaption></figure>
+        <figure class="pic taped peach"><img src="images/forme/landing.jpg" alt="Final landing card: Welcome to Forme, with Start Quiz and Skip the Quiz buttons" loading="lazy"><figcaption>After (May): start with the quiz.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -64,10 +81,17 @@
     <h2><small>04</small>Final design</h2>
     <div>
       <ul>
-        <li>Each result shows a 3D model you can spin, made with Tripo3D and shown with model-viewer.</li>
-        <li>A pattern page with the full steps. I translated the four patterns from Chinese into English.</li>
+        <li><b>3D result:</b> each result is a 3D model you can spin, made with Tripo3D and shown with model-viewer.</li>
+        <li><b>Pattern page:</b> the full steps, with a checkbox on each row that saves your progress, so you can stop and pick up later.</li>
+        <li><b>Stitch cheatsheet:</b> the abbreviations stay on the side of the page. Hover one to see what it means.</li>
+        <li><b>Gallery:</b> all four beginner patterns, plus a place to share what you made.</li>
+        <li><b>English and Chinese:</b> one switch changes the whole site. I translated the four patterns from Chinese into English.</li>
       </ul>
-      <figure class="pic taped neon"><div class="empty">result page with the 3D model</div><figcaption>Result page with the 3D model</figcaption></figure>
+      <figure class="pic taped"><a href="images/forme/pattern.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/forme/pattern.jpg" alt="Pattern page: stitch cheatsheet on the left, materials and difficulty cards, and a list of steps with checkboxes" loading="lazy"></a><figcaption>Pattern page: cheatsheet on the left, steps you can tick off.</figcaption></figure>
+      <div class="grid2">
+        <figure class="pic"><a href="images/forme/gallery.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/forme/gallery.jpg" alt="Gallery with four beginner patterns shown as 3D models" loading="lazy"></a><figcaption>Gallery: the four beginner patterns.</figcaption></figure>
+        <figure class="pic taped peach"><img src="images/forme/zh.jpg" alt="The landing card in Chinese" loading="lazy"><figcaption>The same site in Chinese.</figcaption></figure>
+      </div>
     </div>
   </section>
   <section class="part">

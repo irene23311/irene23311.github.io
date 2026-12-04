@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js">
+  </script>
+</head>
+<body class="gallery-page">
+  <aside class="lang-switcher" aria-label="Language switcher">
+  <p class="lang-switcher-label" data-i18n="ui.language">Language</p>
+  <div class="lang-switcher-options">
+    <button type="button" class="lang-switcher-btn" data-lang-choice="en" onclick="chooseLang('en')">EN</button>
+    <button type="button" class="lang-switcher-btn" data-lang-choice="zh" onclick="chooseLang('zh')">中</button>
+  </div>
+</aside>
+
+  <nav>
+    <div class="nav-left">
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html">Forme</a>
+    </div>
+    <div class="nav-right">
+      <a href="profile.html" data-i18n="nav.profile">Profile</a>
+    </div>
+  </nav>
+
+  <main class="page page-top">
+    <h1 data-i18n="gallery.title">Gallery</h1>
+    <section class="gallery-featured">
+      <div class="gallery-featured-copy">
+        <h2 data-i18n="gallery.featuredTitle">Beginner Patterns</h2>
+        <p data-i18n="gallery.featuredBody">Here are four starter projects you can browse before uploading your own.</p>
+      </div>
+      <div class="gallery-example-grid">
+        
+          <a href="pattern-detail.html?id=strawberry-keychain" class="example-card" data-archetype-id="strawberry-keychain">
+            <model-viewer
+              class="example-model"
+              camera-controls
+              auto-rotate
+              interaction-prompt="none"
+              shadow-intensity="1">
+            </model-viewer>
+            <div class="example-copy">
+              <h3 class="example-name"></h3>
+              <p class="example-skill"></p>
+              <p class="example-description"></p>
+            </div>
+          </a>
+        
+          <a href="pattern-detail.html?id=funny-worm" class="example-card" data-archetype-id="funny-worm">
+            <model-viewer
+              class="example-model"
+              camera-controls
+              auto-rotate
+              interaction-prompt="none"
+              shadow-intensity="1">
+            </model-viewer>
+            <div class="example-copy">
+              <h3 class="example-name"></h3>
+              <p class="example-skill"></p>
+              <p class="example-description"></p>
+            </div>
+          </a>
+        
+          <a href="pattern-detail.html?id=beer-mug" class="example-card" data-archetype-id="beer-mug">
+            <model-viewer
+              class="example-model"
+              camera-controls
+              auto-rotate
+              interaction-prompt="none"
+              shadow-intensity="1">
+            </model-viewer>
+            <div class="example-copy">
+              <h3 class="example-name"></h3>
+              <p class="example-skill"></p>
+              <p class="example-description"></p>
+            </div>
+          </a>
+        
+          <a href="pattern-detail.html?id=cat-keychain" class="example-card" data-archetype-id="cat-keychain">
+            <model-viewer
+              class="example-model"
+              camera-controls
+              auto-rotate
+              interaction-prompt="none"
+              shadow-intensity="1">
+            </model-viewer>
+            <div class="example-copy">
+              <h3 class="example-name"></h3>
+              <p class="example-skill"></p>
+              <p class="example-description"></p>
+            </div>
+          </a>
+        
+      </div>
+    </section>
+
+    <div class="gallery-grid">
+    
+  </div>
+
+    <section class="upload-section">
+  <h2 data-i18n="upload.galleryTitle">Upload your pattern</h2>
+  
+    <p class="upload-copy" data-i18n="upload.galleryBody">Add finished projects or other crochet experiments to the gallery.</p>
+  
+  <form class="upload-card" data-local-upload>
+    <input type="hidden" name="redirectTo" value="gallery.html" />
+    <div class="form-grid">
+      <input type="text" name="text" data-i18n-placeholder="upload.placeholderTitle" placeholder="Title" class="text-input"/>
+      <input type="text" name="author" data-i18n-placeholder="upload.placeholderAuthor" placeholder="Author" class="text-input"/>
+      <textarea name="description" data-i18n-placeholder="upload.placeholderDesc" placeholder="tell us about your pattern..." class="text-input"></textarea>
+    </div>
+    <div class="submit-container">
+      <div>
+        <label for="gallery-file-upload" class="custom-file-upload" data-i18n="upload.chooseImage">Choose Image</label>
+        <input id="gallery-file-upload" name="theimage" type="file" />
+      </div>
+      <div>
+        <input type="submit" name="submitbutton" data-i18n-value="upload.submit" value="Upload" />
+      </div>
+    </div>
+  </form>
+  <p class="upload-copy upload-note" data-i18n="upload.localNote">Uploads are saved on this device only.</p>
+</section>
+
+     </main>
+  <script src="translations.js"></script>
+  <script src="lang.js"></script>
+  <script src="pattern.js"></script>
+  <script src="gallery.js"></script>
+  <script src="local-upload.js"></script>
+</body>
+</html>
