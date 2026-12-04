@@ -139,3 +139,16 @@ section.part > h2 small::before { content: "No. "; }
 }
 @media (max-width: 560px) { .grid3 { grid-template-columns: 1fr; } .hdr nav { gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { .hang:hover .swing { animation: none; } * { transition: none !important; } }
+
+/* Forme: two scales, four results */
+.quad { position: relative; margin: 2.2rem 0 1rem; padding: 34px 0 0 34px; max-width: 470px; }
+.quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quad-cell { position: relative; background: #fff; padding: 10px 10px 12px; box-shadow: 6px 12px 18px rgba(60,40,20,.12); transform: rotate(var(--t, 0deg)); transition: transform .6s var(--ease); }
+.quad-cell:nth-child(1) { --t: -1.2deg; } .quad-cell:nth-child(2) { --t: .8deg; } .quad-cell:nth-child(3) { --t: .6deg; } .quad-cell:nth-child(4) { --t: -.8deg; }
+.quad-cell:hover { transform: rotate(0) translateY(-4px); }
+.quad-cell img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fdf7f9; }
+.quad-cell b { display: block; margin-top: 8px; font: 20px/1.1 Caveat, cursive; font-weight: 400; color: var(--indigo); background: none; }
+.quad-x, .quad-y { position: absolute; font: 600 10.5px "Hanken Grotesk"; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); }
+.quad-x { left: 34px; right: 0; top: 0; display: flex; justify-content: space-around; }
+.quad-y { left: 0; top: 34px; bottom: 0; width: 20px; display: flex; flex-direction: column; justify-content: space-around; align-items: center; }
+.quad-y span { writing-mode: vertical-rl; transform: rotate(180deg); }

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Pattern</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js">
+  </script>
+</head>
+<body>
+  <aside class="lang-switcher" aria-label="Language switcher">
+  <p class="lang-switcher-label" data-i18n="ui.language">Language</p>
+  <div class="lang-switcher-options">
+    <button type="button" class="lang-switcher-btn" data-lang-choice="en" onclick="chooseLang('en')">EN</button>
+    <button type="button" class="lang-switcher-btn" data-lang-choice="zh" onclick="chooseLang('zh')">中</button>
+  </div>
+</aside>
+
+  <aside class="cheatsheet">
+  <h3>Stitch Cheatsheet</h3>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>MR</strong>
+    <div class="cheat-detail">
+      <span>Magic Ring</span>
+      <small>Adjustable loop to start crocheting in the round.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>sc</strong>
+    <div class="cheat-detail">
+      <span>Single Crochet</span>
+      <small>Basic short crochet stitch.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>inc</strong>
+    <div class="cheat-detail">
+      <span>Increase</span>
+      <small>2 sc in the same stitch.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>dec</strong>
+    <div class="cheat-detail">
+      <span>Decrease</span>
+      <small>sc2tog: combine 2 stitches into one.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>ch</strong>
+    <div class="cheat-detail">
+      <span>Chain</span>
+      <small>Basic foundation stitch.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>sl st</strong>
+    <div class="cheat-detail">
+      <span>Slip Stitch</span>
+      <small>Used to join or move without adding height.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>hdc</strong>
+    <div class="cheat-detail">
+      <span>Half Double Crochet</span>
+      <small>Medium-height stitch.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>dc</strong>
+    <div class="cheat-detail">
+      <span>Double Crochet</span>
+      <small>Taller stitch.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>tr</strong>
+    <div class="cheat-detail">
+      <span>Treble Crochet</span>
+      <small>Very tall stitch.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>×n</strong>
+    <div class="cheat-detail">
+      <span>Repeat</span>
+      <small>Repeat the sequence n times.</small>
+    </div>
+  </div>
+
+  <div class="cheat-row" tabindex="0">
+    <strong>( )</strong>
+    <div class="cheat-detail">
+      <span>Group</span>
+      <small>Instructions inside are grouped or repeated together.</small>
+    </div>
+  </div>
+</aside>
+
+  <nav>
+    <div class="nav-left">
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html">Forme</a>
+    </div>
+    <div class="nav-right">
+      <a href="profile.html" data-i18n="nav.profile">Profile</a>
+    </div>
+  </nav>
+
+  <main class="page page-top">
+
+    <section class="pattern-body">
+
+      <div class="pattern-detail-header">
+        <h1 id="pattern-name">Your crochet pattern</h1>
+      </div>
+
+      <div class="pattern-preview pattern-preview-detail">
+        <model-viewer
+          id="pattern-model-detail"
+          camera-controls
+          auto-rotate
+          interaction-prompt="none"
+          shadow-intensity="1">
+        </model-viewer>
+      </div>
+
+      <p id="pattern-explanation" class="pattern-explanation"></p>
+
+      <div class="pattern-info-row">
+
+        <div class="card info-card">
+          <strong data-i18n="profile.materials">Materials:</strong>
+          <p id="pattern-materials">Finish the quiz to see your recommended yarn.</p>
+        </div>
+
+        <div class="card info-card">
+          <strong>Difficulty:</strong>
+          <p id="pattern-skill"></p>
+        </div>
+
+      </div>
+
+      <div class="card steps-card">
+        <strong data-i18n="profile.steps">Steps:</strong>
+        <ol id="pattern-steps"></ol>
+      </div>
+
+      <section class="upload-section">
+  <h2 data-i18n="upload.finishedTitle">Upload your finished project</h2>
+  
+    <p class="upload-copy" data-i18n="upload.finishedBody">Share how your version turned out.</p>
+  
+  <form class="upload-card" data-local-upload>
+    <input type="hidden" name="redirectTo" value="pattern-detail.html" />
+    <div class="form-grid">
+      <input type="text" name="text" data-i18n-placeholder="upload.placeholderTitle" placeholder="Title" class="text-input"/>
+      <input type="text" name="author" data-i18n-placeholder="upload.placeholderAuthor" placeholder="Author" class="text-input"/>
+      <textarea name="description" data-i18n-placeholder="upload.placeholderDesc" placeholder="tell us about your pattern..." class="text-input"></textarea>
+    </div>
+    <div class="submit-container">
+      <div>
+        <label for="pattern-detail-file-upload" class="custom-file-upload" data-i18n="upload.chooseImage">Choose Image</label>
+        <input id="pattern-detail-file-upload" name="theimage" type="file" />
+      </div>
+      <div>
+        <input type="submit" name="submitbutton" data-i18n-value="upload.submit" value="Upload" />
+      </div>
+    </div>
+  </form>
+  <p class="upload-copy upload-note" data-i18n="upload.localNote">Uploads are saved on this device only.</p>
+</section>
+
+
+      <div class="pattern-actions">
+        <a href="index.html" class="btn-primary">Retake quiz</a>
+        <a href="gallery.html" class="btn-secondary" data-i18n="nav.saveExitGallery">Save and exit to gallery</a>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="translations.js"></script>
+  <script src="lang.js"></script>
+  <script src="pattern.js"></script>
+  <script src="pattern-detail.js"></script>
+  <script src="local-upload.js"></script>
+</body>
+</html>
