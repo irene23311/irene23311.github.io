@@ -6,28 +6,37 @@
 <title>Be1_Space | Irene Liang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat&family=Courier+Prime&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 </head>
 <body>
-<header class="bar">
-  <a class="logo" href="index.html" aria-label="Irene Liang, home">il</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <a class="home" href="index.html">Irene Liang<span class="pf"> — Portfolio</span></a>
+  <span class="mid">No. 02 &nbsp;·&nbsp; Product · App</span>
   <nav><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="Irene_Liang_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
 </header>
 <main class="wrap">
-  <div class="hero">
-    <p class="kicker">Team project · Spring 2026</p>
-    <h1 class="title">Be1_Space</h1>
-    <p class="lede">A web app that helps NYU students find a place to study, work or meet up, with filters for noise, WiFi, price and more.</p>
-    <dl class="facts">
-    <div><dt>My role</dt><dd>Product designer</dd></div>
-    <div><dt>Team</dt><dd>4 people: 2 designers, 2 back-end developers</dd></div>
-    <div><dt>Time</dt><dd>Spring 2026, tech@nyu Tech Treks</dd></div>
-    <div><dt>Tools</dt><dd>Figma, Figma Make</dd></div>
-    </dl>
-  </div>
-
-  <div class="cover-img be1"><img src="images/be1/discover.jpg" alt="Be1_Space discover page: search bar, category and filter chips, and cards for study spots near NYU"></div>
+  <article class="entry">
+    <div>
+      <a class="back" href="index.html#work">← Contents</a>
+      <p class="no">No. 02</p>
+      <h1>Be1_Space</h1>
+      <p class="sub">find your space to study</p>
+      <p class="lede">A web app that helps NYU students find a place to study, work or meet up, with filters for noise, WiFi, price and more.</p>
+      <dl class="fields">
+        <div><dt>My role</dt><dd>Product designer</dd></div>
+        <div><dt>Team</dt><dd>4 people: 2 designers, 2 back-end developers</dd></div>
+        <div><dt>Year</dt><dd>Spring 2026, tech@nyu Tech Treks</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Figma Make</dd></div>
+      </dl>
+    </div>
+    <div class="hang">
+      <span class="swing" style="--r:1deg"><span class="print"><img src="images/be1/discover.jpg" alt="Be1_Space discover page: search bar, category and filter chips, and cards for study spots near NYU"></span><span class="mini"><span class="washi" style="left:50%;top:-11px;width:62px;margin-left:-31px;background:rgba(243,201,160,.85);transform:rotate(5deg)"></span><img src="images/be1/store.jpg" alt="A study spot detail page"></span></span>
+      <span class="chip" style="left:-3%;top:62px;background:var(--sage);color:var(--olive);transform:rotate(-6deg)">TECH@NYU</span>
+      <span class="fig">discover page + a spot page</span>
+    </div>
+  </article>
 
   <section class="part">
     <h2><small>01</small>The problem</h2>
@@ -40,7 +49,7 @@
     <h2><small>02</small>Structure first</h2>
     <div>
       <p>We started with a sitemap. Everything branches from one landing page with search and filters, so the most common task, finding a spot, is always one step away.</p>
-      <figure class="pic"><a href="images/be1/sitemap.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/sitemap.jpg" alt="Sitemap: a landing and filter page leading to recommendations, maps, search, favorites and profile" loading="lazy"></a><figcaption>Sitemap</figcaption></figure>
+      <figure class="pic taped"><a href="images/be1/sitemap.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/sitemap.jpg" alt="Sitemap: a landing and filter page leading to recommendations, maps, search, favorites and profile" loading="lazy"></a><figcaption>Sitemap</figcaption></figure>
     </div>
   </section>
   <section class="part">
@@ -50,7 +59,7 @@
       <p>I used Figma Make to build a quick first draft of the high-fidelity screens, then refined the details by hand: <span class="todo">[which details did you change? e.g. card layout, filter chips, color, spacing]</span></p>
       <div class="grid2">
         <figure class="pic"><a href="images/be1/lofi.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/lofi.jpg" alt="Light blue lo-fi wireframe with a search bar, location field and filter tags" loading="lazy"></a><figcaption>Lo-fi wireframe</figcaption></figure>
-        <figure class="pic"><a href="images/be1/discover.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/discover.jpg" alt="Dark high-fidelity discover page" loading="lazy"></a><figcaption>Final design</figcaption></figure>
+        <figure class="pic taped peach"><a href="images/be1/discover.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/discover.jpg" alt="Dark high-fidelity discover page" loading="lazy"></a><figcaption>Final design</figcaption></figure>
       </div>
     </div>
   </section>
@@ -63,7 +72,7 @@
         <li><b>Profile:</b> favorites and recently visited places, so you can go back to a spot that worked.</li>
       </ul>
       <div class="grid2">
-        <figure class="pic"><a href="images/be1/store.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/store.jpg" alt="Spot detail page with pricing, photos, noise level and details" loading="lazy"></a><figcaption>Spot page</figcaption></figure>
+        <figure class="pic taped neon"><a href="images/be1/store.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/store.jpg" alt="Spot detail page with pricing, photos, noise level and details" loading="lazy"></a><figcaption>Spot page</figcaption></figure>
         <figure class="pic"><a href="images/be1/profile.jpg" target="_blank" rel="noopener" class="zoom"><img src="images/be1/profile.jpg" alt="Profile page with favorites and study stats" loading="lazy"></a><figcaption>Profile</figcaption></figure>
       </div>
     </div>
@@ -77,10 +86,10 @@
   </section>
 
   <nav class="next" aria-label="Next project">
-    <span>Next project</span>
-    <a href="forme.html">Forme →</a>
+    <span>Next entry</span>
+    <a href="forme.html"><span><strong>Forme</strong></span><em>No. 03 — a crochet quiz →</em></a>
   </nav>
 </main>
-<footer>Designed and coded by Irene Liang, 2026</footer>
+<footer class="colophon"><span>Designed and coded by Irene Liang</span><span>No. 02 · Be1_Space</span><span>Brooklyn, 2026</span></footer>
 </body>
 </html>
