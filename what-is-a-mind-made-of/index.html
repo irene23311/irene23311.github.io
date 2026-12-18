@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Mind Made Of? — Irene Liang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f1e6;background:#090e11;font:17px/1.55 Arial,sans-serif;--gold:#eccc94;--muted:#b6babc;--line:#ffffff26;--edge:5vw}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 68% 47%,#192326,transparent 62%);z-index:-3}
+#dust{position:fixed;inset:0;z-index:-2}
+#shell{min-height:100svh;display:flex;flex-direction:column}
+header,footer,nav,.brand,.actions,.meter,.row,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;margin:0 var(--edge);padding:28px 0}
+.brand{gap:14px;font:21px Georgia,serif;letter-spacing:-.5px}
+svg{flex:none}nav{gap:28px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;gap:10px;justify-content:center;transition:.25s}
+button:hover{color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+nav button,.back{font-size:14px;color:#dfdfdb}
+nav button+button{border-left:1px solid var(--line);padding-left:28px}
+#bars{display:flex;gap:3px;align-items:center;height:18px}#bars i{height:5px;width:1.5px;background:var(--gold)}#bars i:nth-child(even){height:11px}#bars i:nth-child(3){height:16px}
+.on i{animation:sound .6s alternate infinite}.on i:nth-child(even){animation-delay:-.45s}@keyframes sound{to{transform:scaleY(.25)}}
+main{flex:1;display:flex;align-items:center;position:relative;padding:48px 0}
+#copy{width:42%;margin-left:9%;z-index:1;outline:none}
+#sky{position:absolute;width:56%;height:100%;right:0;top:0;touch-action:pan-y}
+small,footer,.tag,.meter,.note{font:11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.15em}
+.tag{display:flex;align-items:center;gap:14px;color:var(--gold);letter-spacing:.21em}.tag:before{content:'';width:38px;height:1px;background:currentColor}
+h1,h2,h3{font:normal clamp(40px,4.7vw,83px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:24px 0}
+h1{font-size:clamp(55px,6.6vw,145px);line-height:.99;margin:30px 0}
+em{color:var(--gold)}p{color:#c2c6c7;max-width:44ch;margin:16px 0;line-height:1.64}
+.intro{font-size:clamp(16px,1.27vw,22px)}
+.actions{flex-wrap:wrap;gap:12px;margin-top:30px}
+.primary,.choice{border-radius:40px;font-size:15px;padding:14px 26px;border:1px solid #ffffff50}
+.primary{background:#f1d7a9;color:#151719;border-color:transparent;gap:26px;font-weight:500}
+.primary:hover{background:#ffe8bd;color:#080808;transform:translateY(-2px)}
+.choice:hover,.choice[aria-pressed=true]{background:#efce9617;border-color:var(--gold);color:var(--gold)}
+#home .actions{margin-top:38px}.note{color:#a8acab;margin-left:10px;letter-spacing:.1em}
+footer{color:#a4a9ab;letter-spacing:.12em;padding-bottom:34px}.meter{gap:7px;color:var(--gold)}.meter i{width:28px;height:2px;background:#ffffff35}.meter .lit{background:var(--gold)}
+#phase{margin-left:12px}#back:empty{display:none}
+h3{font-size:clamp(25px,2vw,38px);letter-spacing:-.025em;line-height:1.18}
+.row{border-bottom:1px solid var(--line);padding:10px 0;justify-content:space-between;max-width:440px}.row span{display:flex;align-items:center;gap:8px}.row b{color:var(--gold);font-weight:400}
+#toggle{display:flex;margin-top:24px;gap:8px}#toggle button{font-size:13px;padding:9px 19px}
+dialog{width:min(620px,93vw);max-height:85svh;border:1px solid #c4b79955;background:#111a1e;color:inherit;padding:clamp(24px,4vw,54px);border-radius:16px}
+dialog::backdrop{background:#030609cd;backdrop-filter:blur(8px)}dialog button{float:right;font-size:26px}dialog p{max-width:none;font-size:16px}
+@media(max-width:850px){
+body{font-size:16px}#copy{margin-left:6%;width:48%}h1{font-size:7vw}.choice{padding:12px 18px}.actions{gap:8px}
+}
+@media(max-width:700px){
+header,footer{padding:20px 0}.brand{font-size:17px;gap:7px}.brand svg{width:28px}nav{gap:12px}nav button{font-size:13px}nav button+button{padding-left:12px}
+main{flex-direction:column;justify-content:center;padding:0 0 24px}#sky{position:relative;width:100%;height:clamp(190px,32svh,348px)}
+#copy{width:86%;margin:0}h1{font-size:clamp(41px,13.7vw,78px);margin:18px 0}h2{font-size:39px;margin:16px 0}.tag{font-size:10px}
+p{margin:12px 0}.actions,#home .actions{margin-top:22px}.intro br{display:none}.primary{padding:13px 21px;gap:18px}.note{font-size:10px}
+footer,.meter{font-size:9px}.meter i{width:14px}#phase{margin-left:5px}.meter{gap:4px}.choice{font-size:14px;padding:11px 16px}
+body:not(#home) #sky{height:clamp(160px,26svh,250px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Controls for the observation log */
+:root{color-scheme:dark}
+#inside #copy{width:min(42%,560px)}
+h2{font-size:clamp(37px,4vw,69px);text-wrap:balance}
+.tag{letter-spacing:.14em}
+.primary,.choice,.sample{
+ font:15px/1.35 'Courier New',monospace;border:1px solid #ffffff38;
+ padding:12px 16px;border-radius:2px;min-height:46px;gap:14px;
+ background:#eccc9405;color:#eeeae0;transition:background .2s,color .2s,border-color .2s;
+}
+.primary{border-color:#eccc9485;color:var(--gold);background:#eccc9408;gap:24px}
+.primary:hover,.sample:hover,.choice:hover,.choice[aria-pressed=true]{color:#ffe6b9;background:#eccc9414;border-color:var(--gold);transform:none}
+.primary:active,.choice:active,.sample:active{background:#eccc9433}
+.primary svg{width:20px}
+button:disabled{opacity:.38;cursor:default;pointer-events:none}
+.actions{gap:10px;margin-top:25px}
+.sample{gap:10px}.sample svg{width:21px}
+.choice::before{content:"";width:10px;height:10px;border:1px solid #aaa;border-radius:50%;flex:none}
+.choice[aria-pressed=true]::before{background:var(--gold);box-shadow:inset 0 0 0 2px #202324;border-color:var(--gold)}
+#motion{float:none}.choice#motion::before{display:none}
+.colheads,.scaleEnds,.logLine{display:flex;justify-content:space-between;align-items:center}
+.colheads,.readout,.logLine,.hint{font:12px/1.5 'Courier New',monospace;color:#aab6b9}
+.colheads{margin-top:20px;border-bottom:1px solid #ffffff40;padding-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
+.row,.colheads,.console{width:100%;max-width:440px}
+.row{padding:13px 0}
+.row b{font:15px 'Courier New',monospace}
+.console{margin:24px 0 0}
+.scaleEnds button{font:14px 'Courier New',monospace;gap:8px;min-height:34px}
+.scaleEnds button:first-child{color:#ffac97}
+.scaleEnds button:last-child{color:#98d8ff}
+.scaleEnds button:first-child:before,.scaleEnds button:last-child:after{content:"";width:8px;height:8px;background:currentColor}
+.scaleEnds button:first-child:before{border-radius:50%}
+#blend{appearance:none;-webkit-appearance:none;margin:0;width:100%;height:40px;cursor:ew-resize;background:linear-gradient(to right,#f38a75,#d9d2bc,#70caff) center/100% 2px no-repeat,repeating-linear-gradient(90deg,#b6babc80 0 1px, transparent 1px 5%) left 50%/100% 10px no-repeat;touch-action:pan-y}
+#blend::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:30px;border-radius:3px;background:#fff3da;border:3px solid #25292b;box-shadow:0 0 0 1px #fff3da}
+#blend::-moz-range-thumb{width:14px;height:26px;border-radius:3px;background:#fff3da;border:3px solid #25292b;box-shadow:0 0 0 1px #fff3da}
+#blend:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.logLine{gap:12px}
+.logLine b{font-weight:400;color:#e6dfd1}
+.readout{display:block;text-align:center;font-size:13px;color:#e4d8bd}
+#instruction{margin:13px 0 0;min-height:3em;font-size:14px;color:#d5d5ce;line-height:1.5}
+#verdict{margin:17px 0 0}
+#logBtn{margin-top:12px}
+#logBtn[hidden]{display:none}
+#answers{margin-top:14px;gap:8px}
+#answers button{padding:11px 13px;gap:10px}
+#inside .reasons{align-items:stretch;flex-direction:column;max-width:440px;gap:0;border-top:1px solid var(--line)}
+.reasons .choice{justify-content:flex-start;text-align:left;line-height:1.45;border:0;border-bottom:1px solid var(--line);padding-left:5px}
+#note{display:block;resize:vertical;font:16px/1.45 Georgia,serif;width:100%;max-width:440px;background:transparent;color:#eee7db;padding:12px 0;border:none;border-bottom:1px solid #ffffff50}
+#note:focus{outline:none;border-color:var(--gold)}
+#note::placeholder{color:#acb4b8}
+blockquote{margin:18px 0;max-width:39ch;border-left:1px solid var(--gold);padding:0 16px;font:italic 20px/1.45 Georgia;overflow-wrap:anywhere}
+#inside [data-step="4"] h2{margin:16px 0}
+#inside [data-step="4"] .console{margin-top:12px}
+@media(max-width:980px){
+ #inside #copy{margin-left:6%;width:45%}
+ #answers button,.choice{font-size:14px;padding:10px;gap:8px}
+}
+@media(max-width:700px){
+ #inside #copy{margin:0;width:86%}
+ h2{font-size:clamp(33px,9.7vw,48px)}
+ .primary,.choice,.sample{font-size:14px;padding:11px 13px;gap:10px}
+ #answers button{font-size:13px;padding:10px 8px;gap:6px}
+ .choice::before{width:8px;height:8px}
+ #inside:has([data-step="4"]) main{justify-content:flex-start}
+ #inside:has([data-step="4"]) #sky{height:clamp(160px,28svh,270px);position:sticky;top:0;z-index:2;background:radial-gradient(ellipse at 50% 50%,#192326,#0c1215 78%);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+ #inside [data-step="4"] p{font-size:15px;line-height:1.45;margin:8px 0}
+ #inside [data-step="4"] h2{margin:10px 0}
+ #inside [data-step="4"] #instruction{font-size:13px}
+ .scaleEnds button{font-size:13px}
+ .logLine{font-size:11px}
+ .note{margin-left:4px}
+}
+@media(max-width:370px){
+ .brand{font-size:15px}nav{gap:8px}nav button{font-size:12px}
+ #answers{gap:5px}#answers button{font-size:12px;padding:10px 6px}
+}
+/* Leave room for the log control so the dial stays put. */
+#logBtn[hidden]{display:flex;visibility:hidden}
+#verdict{min-height:1.2em}
+@media(max-width:700px){
+ #inside:has([data-step="4"]) #sky{height:clamp(142px,25svh,270px)}
+ #inside [data-step="4"] #verdict{font-size:clamp(19px,5.8vw,28px)}
+}
+/* Signal path */
+#spark{position:fixed;pointer-events:none;z-index:5;width:10px;height:10px;top:-5px;left:-5px;border-radius:50%;background:#fff7dc;color:#f6c078;box-shadow:0 0 9px 3px currentColor,0 0 30px 11px #ffd09780}
+#spark:before{position:absolute;content:"";top:4px;right:5px;height:2px;width:min(130px,19vw);background:linear-gradient(90deg,transparent,currentColor)}
+#spark.returning{color:#bce7ff}
+#copy[aria-busy=true]{pointer-events:none}
+#copy[aria-busy=true] .actions{opacity:.55}
+#sky{pointer-events:auto}
+#scan[hidden],#skip[hidden]{display:none}
+#scan{position:fixed;z-index:4;inset:0;overflow:auto;text-align:center;outline:none;padding:46svh 16px 32px}
+#scan div{font:clamp(11px,1vw,14px)/2.05 'Courier New',monospace;text-transform:uppercase;letter-spacing:.13em;color:#e5d3b3}
+#scan strong{display:block;font:italic clamp(48px,8.4svh,96px)/1.1 Georgia,serif;letter-spacing:-.04em;color:#f5d19a;margin:1.7svh 0}
+#scan h2{font:normal clamp(28px,4.7svh,60px)/1.13 Georgia,serif;letter-spacing:-.03em;margin:2svh 0 3svh}
+#scan .primary{margin:auto}
+#scan #skip{position:fixed;right:4vw;top:26px;min-height:44px;font:13px monospace;color:#cecbc4}
+#scan.playing .line{opacity:0}
+#scan.playing .line.appear{opacity:1;transition:opacity .55s ease}
+body.scanning{overflow:hidden}
+@media(max-width:700px){
+ #inside.scanning #sky{height:42svh!important}
+ #scan{padding-top:42svh}
+ #scan h2{font-size:clamp(26px,7.6vw,36px)}
+}
+.scanning #copy,.scanning header,.scanning footer{visibility:hidden}
+#inside.scanning #sky{position:fixed;top:0;left:0;width:100%;height:min(46svh,92vw);pointer-events:none}
+.scanning:before{background:radial-gradient(ellipse at 50% 25%,#192326,transparent 68%)}
+#inside [data-step="9"] h2{font-size:clamp(32px,3.55vw,64px);line-height:1.08}
+#inside [data-step="9"] blockquote{font-size:17px;max-height:7em;overflow:auto}
+#inside [data-step="9"] .actions{margin-top:24px}
+@media(max-height:560px){#scan{padding-top:40svh}#inside.scanning #sky{height:40svh}#scan strong{font-size:35px}#scan div{line-height:1.6}}
+</style>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="spark" hidden aria-hidden="true"></div>
+<section id="scan" tabindex="-1" hidden aria-label="Incoming transmission">
+<button id="skip">Skip animation →</button>
+<div aria-live="polite">
+<div class="line">Signal detected.</div>
+<div class="line">Origin: Earth.</div>
+<div class="line">Composition: Organic tissue.</div>
+</div>
+<strong class="line">MEAT.</strong>
+<h2 class="line">Do you think it can think?</h2>
+<button class="primary line" id="identify">Identify sender →</button>
+</section>
+<div id="shell">
+<header><div class="brand"><svg width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="#eccc94"><ellipse rx="18" ry="8" transform="rotate(-42)"/><ellipse rx="18" ry="8" transform="rotate(42)"/><circle r="15"/><circle r="2" fill="#eccc94"/></svg>Minds &amp; Machines</div>
+<nav><button id="sound" aria-pressed="false"><span id="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="statusText">Sound off</span></button><button id="about">About</button></nav></header>
+<main><canvas id="sky" aria-hidden="true"></canvas><section id="copy" tabindex="-1"></section></main>
+<footer><div class="meter" id="progress"></div><div id="credit">By Irene Liang</div><button class="back" id="back"></button></footer></div>
+<dialog id="info"><button aria-label="Close" onclick="info.close()">×</button><div class="tag">About the project</div><h3>What Is a Mind Made Of?</h3><p>An interactive thought experiment by Irene Liang for Minds and Machines at NYU. The exchange is scripted. Sound is optional. Your choices stay in this tab and disappear when you restart or reload.</p><button class="choice" id="motion"></button>
+<details><summary style="margin-top:26px;cursor:pointer">Artist’s statement &amp; readings (spoilers)</summary>
+<p>In Terry Bisson’s <i>They’re Made Out of Meat</i>, two aliens have trouble believing that meat can think. I wondered how I would sound to them if I said the same thing about silicon. I wanted to give someone a chance to catch themselves making that judgment.</p>
+<p>You send a pair of shapes into the dark. When the wrong pair comes back, you send a correction and try again with unfamiliar shapes. I ask you to decide whether it thinks before you know what it is made of. I show your first answer alongside your later choices because I want you to be able to disagree with your earlier self.</p>
+<p>In <i>The Nature of Mental States</i>, Hilary Putnam asks whether pain must be one particular kind of physical state across every creature capable of feeling it. His alternative focuses on the role a state plays within a system. This opens up the possibility of multiple realizability, the idea that different physical structures can support the same kind of mental state.</p>
+<p>I borrowed that question about pain and applied it to learning. The two versions share a functional organization. Both use your correction to change their next prediction. As you drag the slider, the lines straighten into circuit traces. Each signal still travels between the same two points. This is an assumption of the story. Watching two systems get the same answer would never establish that on its own.</p>
+<p>At the end, the observer becomes the subject. I still wonder what separates following a rule from understanding it. If you think only one version understands, what does its material allow it to do that the other cannot?</p>
+<small>Readings</small><p>Terry Bisson, <i>They’re Made Out of Meat</i><br>Hilary Putnam, <i>The Nature of Mental States</i></p></details></dialog>
+<script>
+const $=id=>document.getElementById(id),copy=$('copy'),sky=$('sky'),info=$('info'),sound=$('sound');
+let step=0,answers=[],reason=-1,material=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches,audio,volume;
+$('about').onclick=()=>info.showModal();
+function motionLabel(){$('motion').textContent=still?'Resume motion':'Pause motion'}
+motionLabel();$('motion').onclick=()=>{still=!still;if(still)pauseExchange();motionLabel();dirty=true}
+sound.onclick=()=>{
+ if(!audio){
+ audio=new AudioContext();volume=audio.createGain();volume.gain.value=0;volume.connect(audio.destination);
+ for(let f of [110,164.81,220.3,277.18,329.63]){let o=audio.createOscillator();o.frequency.value=f;o.connect(volume);o.start()}
+ }
+ audio.resume();let on=sound.classList.toggle('on');volume.gain.setTargetAtTime(on?.024:0,audio.currentTime,.25);sound.setAttribute('aria-pressed',on);$('statusText').textContent=on?'Sound on':'Sound off'
+}
+const arrow='<svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h21m-7-7 7 7-7 7"/></svg>';
+const next=(s,n=step+1)=>'<button class="primary" onclick="go('+n+')">'+s+arrow+'</button>';
+function shape(n){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="'+['#e89d80','#92c9e8','#edcf96','#c2b0ec'][n]+'">'+['<circle cx="12" cy="12" r="10"/>','<rect x="2" y="2" width="20" height="20"/>','<path d="M12 1 24 22H0Z"/>','<path d="M12 0 15 8 24 9 17 15 19 24 12 19 5 24 7 15 0 9 9 8Z"/>'][n]+'</svg>'}
+function trial(a,b,out){return '<div class="row" role="img" aria-label="'+['circle','square','triangle','star'][a]+' and '+['circle','square','triangle','star'][b]+' become two '+['circles','squares','triangles','stars'][out]+'"><span>'+shape(a)+shape(b)+'</span>'+arrow+'<span>'+shape(out).repeat(2)+'</span></div>'}
+const options=['Yes','No','Not sure'];
+const reasons=['What it’s made of','How it used my correction','Whether it knew what the shapes meant','Something else'];
+let first=0,corrected=false,position=0,fieldNote='',animId=0;
+// Keep a reply tied to its trial, even if the observer goes back.
+let exchange=null;
+function centerOf(element){
+ const r=element.getBoundingClientRect();
+ return [r.left+r.width/2,r.top+r.height/2];
+}
+function fly(a,b,ms,inbound){
+ const spark=$('spark');
+ spark.hidden=false;
+ spark.className=inbound?'returning':'';
+ const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+ const point=(t,opacity)=>({offset:t,opacity,transform:'translate('+(a[0]+t*(b[0]-a[0]))+'px,'+(a[1]+t*(b[1]-a[1]))+'px) rotate('+angle+'rad)'});
+ const beam=spark.animate([point(0,0),point(.12,1),point(.88,1),point(1,0)],{duration:ms,easing:'ease-in-out',fill:'forwards'});
+ return beam;
+}
+function stopSignal(){
+ if(!exchange)return;
+ clearTimeout(exchange.timer);exchange.beam?.cancel();
+ $('spark').hidden=true;copy.removeAttribute('aria-busy');
+ copy.inert=false;exchange=null;
+}
+function transmit(button,deliver,correction=false){
+ if(exchange)return;
+ if(still){deliver();return}
+ const tx=exchange={correction,start:performance.now(),deliver};
+ tx.beam=fly(centerOf(button),centerOf(sky),480,false);
+ copy.setAttribute('aria-busy','true');copy.inert=true;
+ tx.timer=setTimeout(()=>{
+   tx.beam.cancel();$('spark').hidden=true;
+   tx.delivering=true;deliver();tx.delivering=false;
+   const pair=[...copy.querySelectorAll('.row')].at(-1)?.lastElementChild;
+   const delay=correction?0:390;
+   if(pair){
+    pair.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{delay,duration:320,fill:'backwards'});
+    if(!correction)tx.beam=fly(centerOf(sky),centerOf(pair),430,true)
+   }
+   tx.timer=setTimeout(()=>{stopSignal();if(!info.open)copy.focus({preventScroll:true})},delay+300)
+ },1010)
+}
+function pauseExchange(){
+ if(!exchange)return;
+ const pending=exchange.delivering===undefined?exchange.deliver:null;
+ stopSignal();if(pending)pending()
+}
+// Snap on release. Keyboard users can leave an endpoint with one keystroke.
+function snapDial(el){
+ const p=Number(el.value);
+ const value=p<=5?0:p>=95?100:p;
+ if(position!==value){cancelAnimationFrame(animId);setPosition(value)}
+}
+function dialKey(e){
+ let v;
+ if(e.key==='ArrowRight'||e.key==='ArrowUp')v=position===0?6:position+1;
+ else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v=position===100?94:position-1;
+ else return;
+ e.preventDefault();cancelAnimationFrame(animId);
+ setPosition(v<=5?0:v>=95?100:v)
+}
+let scanTimers=[];
+function revealLine(i){
+ const line=$('scan').querySelectorAll('.line')[i];
+ line.classList.add('appear');line.removeAttribute('aria-hidden');
+ if(i===5){
+   $('identify').disabled=false;
+   if(document.activeElement===$('skip'))$('identify').focus({preventScroll:true});
+   $('skip').hidden=true;
+ }
+}
+function finishScan(){
+ scanTimers.forEach(clearTimeout);scanTimers=[];
+ for(let i=0;i<6;i++)revealLine(i)
+}
+function startScan(){
+ const before=sky.getBoundingClientRect();
+ const scan=$('scan');
+ scrollTo(0,0);scan.hidden=false;scan.classList.add('playing');
+ $('skip').hidden=false;$('identify').disabled=true;
+ scan.querySelectorAll('.line').forEach(line=>{line.classList.remove('appear');line.setAttribute('aria-hidden','true')});
+ document.body.classList.add('scanning');
+ $('shell').inert=true;scan.scrollTop=0;scan.focus({preventScroll:true});
+ resize();aim=0;
+ if(still){finishScan();return}
+ const after=sky.getBoundingClientRect();
+ const x=before.left+before.width/2-after.width/2,y=before.top+before.height/2-after.height/2;
+ sky.animate([{transform:'translate('+x+'px,'+y+'px) scale('+Math.min(2,before.height/after.height)+')'},{transform:'none'}],{duration:970,easing:'cubic-bezier(.3,0,.16,1)'});
+ scanTimers=[820,1510,2250,3480,4650,5170].map((ms,i)=>setTimeout(()=>revealLine(i),ms))
+}
+function endScan(){
+ scanTimers.forEach(clearTimeout);scanTimers=[];
+ $('scan').hidden=true;$('shell').inert=false;
+ document.body.classList.remove('scanning');sky.getAnimations().forEach(a=>a.cancel());resize()
+}
+$('skip').onclick=finishScan;
+$('identify').onclick=()=>{endScan();go(8)};
+document.addEventListener('keydown',e=>{
+ if(!$('scan').hidden&&e.key==='Escape'){
+  if(!$('skip').hidden)finishScan();else{endScan();go(7)}
+ }
+})
+
+function responses(fn,selected){
+ return options.map((o,i)=>'<button class="choice" aria-pressed="'+(o===selected)+'" onclick="'+fn+'('+i+')">'+o+'</button>').join('');
+}
+function send(x){
+ if(x!==first){answers=[];fieldNote='';reason=-1}
+ first=x;corrected=false;go(2)
+}
+function correct(){corrected=true;go(2)}
+function blind(i){answers[0]=options[i];position=0;go(4)}
+function chooseReason(i){reason=i;startScan()}
+function head(a,b){return '<div class="colheads"><span>'+a+'</span><span>'+b+'</span></div>'}
+function instrument(){
+ return `<div class="console">
+ <div class="scaleEnds"><button onclick="glide(0)">Neurons</button><button onclick="glide(100)">Silicon</button></div>
+ <input type="range" aria-label="Material, from neurons to silicon" id="blend" onkeydown="dialKey(event)" onchange="snapDial(this)" onpointerup="snapDial(this)" min="0" max="100" value="${position}" oninput="cancelAnimationFrame(animId);setPosition(+this.value)">
+ <div class="logLine" aria-live="polite"><span>A &nbsp;<b id="bioRecord"></b></span><span>B &nbsp;<b id="chipRecord"></b></span></div>
+ <h3 id="verdict" aria-live="polite"></h3>
+ <div id="answers" class="actions">${responses('record')}</div>
+ <p id="instruction" class="hint" aria-live="polite"></p>
+ <button id="logBtn" class="primary" onclick="go(6)" hidden>View my entries ${arrow}</button></div>`
+}
+function glide(end){
+ cancelAnimationFrame(animId);
+ if(still||position===end){setPosition(end);return}
+ const start=performance.now(),from=position;
+ function move(now){
+  const t=Math.min(1,Math.max(0,(now-start)/820));
+  setPosition(Math.round(from+(end-from)*(.5-.5*Math.cos(Math.PI*t))));
+  if(t<1)animId=requestAnimationFrame(move)
+ }
+ animId=requestAnimationFrame(move)
+}
+function record(i){
+ const slot=position===0?1:position===100?2:0;
+ if(!slot)return;
+ answers[slot]=options[i];setPosition(position)
+}
+function setPosition(p){
+ position=p;mix=p/100;dirty=true;
+ const range=$('blend'),slot=p===0?1:p===100?2:0,complete=answers[1]&&answers[2];
+ range.value=p;
+ range.setAttribute('aria-valuetext',slot===1?'Biological neurons':slot===2?'Silicon circuits':p+' percent of the way to silicon');
+ $('bioRecord').textContent=answers[1]||'—';$('chipRecord').textContent=answers[2]||'—';
+ let question=['Between A and B','A · Is it thinking?','B · Is it thinking?'][slot];
+ if($('verdict').textContent!==question)$('verdict').textContent=question;
+ document.querySelectorAll('#answers button').forEach((b,i)=>{
+   b.disabled=!slot;
+   b.setAttribute('aria-pressed',!!slot&&answers[slot]===options[i])
+ });
+ const hint=complete?'Both answers are in. Drag back to check either one.':
+ !slot?'Keep dragging to either end to give your answer.':
+ answers[slot]?(slot===1?'Drag to the right end, or tap Silicon.':'Drag to the left end, or tap Neurons.'):
+ 'Choose an answer here, then drag the slider to the other end.';
+ if($('instruction').textContent!==hint)$('instruction').textContent=hint;
+ $('logBtn').hidden=!complete
+}
+function go(n){
+ if(exchange&&!exchange.delivering)stopSignal();
+ cancelAnimationFrame(animId);
+ step=n;material=n===4||n===6;dirty=true;
+ if(!n){answers=[];reason=-1;corrected=false;fieldNote='';position=0}
+ document.body.id=n?'inside':'home';copy.dataset.step=n;
+ const phase=[0,1,1,1,2,2,3,3,4,4][n];
+ $('progress').innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<=phase?'lit':'')+'"></i>').join('')+'<span id="phase">0'+(phase+1)+' / 05 &nbsp; '+['Contact','Trial','Material','Log','Return signal'][phase]+'</span>';
+ $('credit').hidden=!!n;$('back').textContent=n?'← Back':'';
+ let label,title,body='',actions='';
+ const other=1-first, names=['circles','squares'];
+ switch(n){
+ case 0:
+ label='Field notes &nbsp; / &nbsp; 01';title='What Is a<br><em>Mind</em> Made&nbsp;Of?';
+ body='<p class="intro">You send two circles into the dark.<br> Two circles come back.</p>';
+ actions='<button class="primary" onclick="transmit(this,()=>go(1))">Send two squares '+arrow+'</button>'+'<span class="note">~ 3 min</span>';break;
+ case 1:
+ label='Incoming signal &nbsp; / &nbsp; 02';title='Two squares this time.';
+ body=head('You sent','It returned')+trial(0,0,0)+trial(1,1,1)+'<p>So far, it could just be echoing you. Try sending two different shapes. See if you can teach it to repeat the <em>second</em> one.</p>';
+ actions=[0,1].map(i=>'<button class="sample" aria-label="Send '+(i?'square then circle':'circle then square')+'" onclick="transmit(this,()=>send('+i+'))">Send '+shape(i)+shape(1-i)+'</button>').join('');break;
+ case 2:
+ label='Mixed pair &nbsp; / &nbsp; 03';title='It copied the first one.';
+ body=head('You sent','It returned')+trial(first,other,first);
+ if(!corrected){
+ body+='<p>Two '+names[first]+'. You wanted two '+names[other]+'. What happens if you show it the answer?</p>';
+ actions='<button class="sample" onclick="transmit(this,correct,true)" aria-label="Send two '+names[other]+' as a correction">Send correction '+shape(other).repeat(2)+'</button>';
+ }else{
+ body+=head('Same pair','Your correction')+trial(first,other,other)+'<p>Give it shapes it’s never seen. If it learned your rule, what should come back?</p>';
+ actions='<button class="sample" aria-label="Send a triangle and a star" onclick="transmit(this,()=>go(3))">Send '+shape(2)+shape(3)+'</button>';
+ }break;
+ case 3:
+ label='New pair &nbsp; / &nbsp; 04';title='Two stars.';
+ body=head('You sent','It returned')+trial(2,3,3)+'<p>You corrected it once. This time it copied the second shape. You still have no idea what’s on the other end.</p><h3>Do you think it’s thinking?</h3>';
+ actions=responses('blind',answers[0]);break;
+ case 4:
+ label='Inside the signal &nbsp; / &nbsp; A–B';title='Change the material.';
+ body='<p>Imagine replacing each neuron with a silicon circuit that does the same job. Your correction still changes what it remembers. You still get two stars.</p>'+instrument();
+ break;
+ case 6:
+ label='Observation log';title='Is it thinking?';
+ body=['Before you looked inside','A · Living neurons','B · Silicon circuits'].map((x,i)=>'<div class="row">'+x+'<b>'+answers[i]+'</b></div>').join('')+'<p>'+
+ (answers[1]!==answers[2]?'You gave A and B different answers. What mattered to you when you decided?':
+ answers[0]!==answers[1]?'Your first answer was different. What did looking inside tell you?':
+ answers[1]==='Yes'?'You said yes every time. Would you still say yes if it had guessed right by chance?':
+ answers[1]==='No'?'What would it have to send back to convince you?':
+ 'What would you try next if you could send one more message?')+'</p><label class="hint" for="note">Private note · optional</label><textarea id="note" maxlength="380" rows="2" placeholder="I kept wondering…" oninput="fieldNote=this.value"></textarea>';
+ actions=next('Add a reason');break;
+ case 7:
+ label='Observation log &nbsp; / &nbsp; Last entry';title='What did you go by?';
+ body='<p>Which detail mattered most when you made the call?</p>';
+ actions=reasons.map((x,i)=>'<button class="choice" aria-pressed="'+(i===reason)+'" onclick="chooseReason('+i+')">'+x+'</button>').join('');break;
+ case 8:
+ label='Incoming message &nbsp; / &nbsp; Earth';title='This time, <em>you’re</em> the subject.';
+ body='<p>That signal came from you. Those two circles you sent at the start? Someone on the other end was trying to work out whether you could think.</p><p>In Terry Bisson’s <i>They’re Made Out of Meat</i>, the aliens can’t quite believe the meat itself is doing the thinking.</p><p>'+[
+ 'If they rule you out because you’re made of meat, how would you argue your case?',
+ 'If they taught you a rule, would getting the next pair right convince them you could think?',
+ 'How would you show them you understood their message? What could you send as proof?',
+ 'What would you tell them about yourself? Would you take a machine’s word for it?'][reason]+'</p>';
+ actions=next('Read the field notes');break;
+ case 9:
+ label='Field notes &nbsp; / &nbsp; Irene Liang';title='If the process stays the same, why should the <em>material</em> change our answer?';
+ body='<p>Hilary Putnam asks whether pain has to be the same physical state in every creature. Different physical structures might support the same kind of mental state. That possibility is called <em>multiple realizability</em>.</p><p>Here, we imagined the same learning process in both versions. Seeing two stars come back would never prove that on its own.</p>'+(fieldNote.trim()?'<small>Your note</small><blockquote id="quoted"></blockquote>':'');
+ actions=next('Run again',0)+'<button class="primary" onclick="statement()">Behind the experiment</button>';break;
+ }
+ const h=n?'h2':'h1';copy.innerHTML='<div class="tag">'+label+'</div><'+h+'>'+title+'</'+h+'>'+body+(actions?'<div class="actions '+(n===7?'reasons':'')+'">'+actions+'</div>':'');
+ if(n===9)copy.querySelector('.actions').before(copy.querySelector('h2'));
+ if(n===4)setPosition(position);
+ if(n===6)$('note').value=fieldNote;
+ if($('quoted'))$('quoted').textContent=fieldNote;
+ copy.focus({preventScroll:true});scrollTo(0,0);
+ if(!still)copy.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320});
+}
+function statement(){info.querySelector('details').open=true;info.showModal();info.scrollTop=0}
+$('back').onclick=()=>{
+ if(step===2&&corrected){corrected=false;go(2)}
+ else if(step===6)go(4);
+ else if(step)go(step-1)
+}
+// A rippled spherical shell sampled along fine latitude strands.
+const ctx=sky.getContext('2d'),tau=2*Math.PI,{sin,cos}=Math;
+let seed=1729;function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const cloud=[],nodes=[],edges=[];
+for(let j=0;j<153;j++){
+ let v=(j/152-.5)*Math.PI,cv=cos(v),sv=sin(v);
+ for(let i=0;i<365*cv;i++){
+ let u=tau*i/(365*cv),r=1+.11*sin(4*u+5*v)*cv+.085*sin(8*v-2*u)*cv+.045*cos(7*u+6*v)*cv;
+ r+=random()<.16?(random()-.42)*.35:random()*.009;
+ let x=cv*cos(u)*r,y=sv*r,z=cv*sin(u)*r;
+ cloud.push([x,y*.88-z*.475,z*.88+y*.475,random(),sin(u*3+v*2)]);
+ }
+}
+for(let i=0;i<125;i++){
+ let a=random()*tau,r=Math.sqrt(random())*.99;
+ nodes.push([r*cos(a),r*sin(a),random()]);
+ let near=nodes.slice(0,i).map((p,k)=>[k,Math.hypot(p[0]-nodes[i][0],p[1]-nodes[i][1])]).sort((a,b)=>a[1]-b[1]);
+ for(let [k,d] of near.slice(0,3))if(d<.48)edges.push([i,k,random()])
+}
+let W,H,R,dirty=true,time=0,prev=0,aim=0,turn=0,mix=0;
+function resize(){
+ const dpr=Math.min(2,devicePixelRatio),dust=$('dust'),dc=dust.getContext('2d');
+ dust.width=innerWidth*dpr;dust.height=innerHeight*dpr;dust.style.width=innerWidth+'px';dust.style.height=innerHeight+'px';dc.scale(dpr,dpr);
+ for(let i=0;i<innerWidth*innerHeight/1450;i++){dc.fillStyle='rgba(245,232,210,'+random()*.55+')';let s=.4+random()*1.2;dc.fillRect(random()*innerWidth,random()*innerHeight,s,s)}
+ W=sky.clientWidth;H=sky.clientHeight;sky.width=W*dpr;sky.height=H*dpr;ctx.scale(dpr,dpr);R=Math.min(W*.307,H*.353);dirty=true
+}
+new ResizeObserver(resize).observe(sky);window.onresize=resize;
+sky.onpointermove=e=>aim=(e.offsetX/W-.5)*.65;sky.onpointerleave=()=>aim=0;
+function glow(x,y,r,c){
+ let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)
+}
+function network(){
+ let tint='rgb('+Math.round(255-145*mix)+','+Math.round(130+72*mix)+','+Math.round(109+146*mix)+')';
+ ctx.strokeStyle=tint;ctx.lineWidth=1;
+ for(let [a,b,f] of edges){
+ let [x,y]=nodes[a],[X,Y]=nodes[b],dx=X-x,dy=Y-y,t=(time*.39+f)%1;
+ ctx.beginPath();
+ for(let j=0;j<=24;j++){
+ let s=j/24,l=sin(s*Math.PI)*(.56-f)*.55;
+ let px=x+(s*dx+dy*l)*(1-mix)+mix*dx*Math.min(1,s*2),py=y+(s*dy-dx*l)*(1-mix)+mix*dy*Math.max(0,s*2-1);
+ ctx.lineTo(px*R,py*R);
+ if(Math.abs(t-s)<.021&&f<.22){ctx.globalAlpha=.92;ctx.fillStyle='#fff6e6';ctx.fillRect(px*R-1.3,py*R-1.3,2.6,2.6)}
+ }
+ ctx.globalAlpha=.25+f*.35;ctx.stroke()
+ }
+ for(let [x,y,f] of nodes){
+ let s=(1.2+f*3.2)*Math.min(1,R/150),a=x*R,b=y*R;
+ ctx.globalAlpha=.4;glow(a,b,6*s,tint);ctx.globalAlpha=.93;ctx.fillStyle=tint;ctx.beginPath();ctx.roundRect(a-s,b-s,2*s,2*s,s*(1-mix));ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(a-.7,b-.7,1.4,1.4)
+ }
+}
+function frame(now){
+ requestAnimationFrame(frame);if(!dirty&&(still||now-prev<32))return;
+ if(!still)time+=Math.min(.08,(now-prev)/1000);prev=now;dirty=false;
+ turn+=(aim-turn)*.065;
+ ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(W*.5,H*.495);ctx.globalCompositeOperation='lighter';
+ glow(0,0,R*1.45,material?'#293c471e':'#ae773522');
+ for(let k=0;k<3;k++){
+ ctx.save();ctx.rotate([-.54,.79,-.18][k]);let rx=R*[1.53,1.29,1.21][k],ry=R*[.53,.85,1.21][k];
+ ctx.strokeStyle=['#e7c68c66','#c7b99a38','#e6ce9f40'][k];ctx.lineWidth=.7;
+ if(k===2)ctx.setLineDash([1,5]);ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,tau);ctx.stroke();
+ let t=time*.094+[.27,3.9,5.06][k],x=rx*cos(t),y=ry*sin(t);glow(x,y,14,'#f9b35777');ctx.fillStyle='#ffe1ad';ctx.beginPath();ctx.arc(x,y,2.6,0,tau);ctx.fill();ctx.restore()
+ }
+ if(material)network();
+ else{
+ const elapsed=exchange?now-exchange.start:-1;
+ const stage=Math.max(0,Math.min(1,(elapsed-380)/1000));
+ const squeeze=stage<.35?.5-.5*cos(Math.PI*stage/.35):stage<.51?1:stage<.85?.5+.5*cos(Math.PI*(stage-.51)/.34):0;
+ const release=stage>.70?sin(Math.PI*(stage-.70)/.30):0;
+ const wave=exchange?.correction?sin(Math.PI*stage):0;
+ let angle=time*.107+turn,ca=cos(angle),sa=sin(angle),a=cos(.18*sin(time*.24)),b=sin(.18*sin(time*.24)),scale=R*(1+.022*sin(time*.9))*(1-.22*squeeze+.08*release);
+ ctx.fillStyle='#ffc584';
+ for(let [x,y,z,f,w] of cloud){
+ let zz=z*ca-x*sa,px=x*ca+z*sa,py=y*a-zz*b,depth=zz*a+y*b;
+ let m=scale*(1+(wave ? .14*wave*sin(11*py-stage*16):0)+.043*w*sin(time*.58)+.05*depth),sz=(f>.979?2.05:.58+f*.68)*Math.min(1.16,R/165);
+ ctx.globalAlpha=Math.min(1,(.19+.6*f)*(.69+.29*depth)*(1+wave*.55+release*.35));
+ ctx.fillRect(px*m,py*m,sz,sz)
+ }
+ }
+ if(exchange&&!still){
+  const t=(now-exchange.start-435)/820;
+  if(t>0&&t<1){
+   ctx.globalAlpha=.8*sin(Math.PI*t);
+   ctx.strokeStyle=exchange.correction?'#ff9573':'#f5d29e';ctx.lineWidth=1.25;
+   for(let j=0;j<(exchange.correction?3:1);j++){
+    ctx.beginPath();ctx.arc(0,0,Math.max(0,(.07+t*1.2-j*.15)*R),0,tau);ctx.stroke()
+   }
+   glow(0,0,R*1.1,exchange.correction?'#fa745c88':'#f9ae5655')
+  }
+ }
+ ctx.restore()
+}
+go(0);resize();requestAnimationFrame(frame)
+</script></html>
