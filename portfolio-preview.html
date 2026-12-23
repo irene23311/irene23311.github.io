@@ -258,6 +258,45 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 @media(max-width:410px){.namestrip h1 span{display:block;margin-left:0}.hdr nav{gap:10px}.introstrip{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.strip,.strip i{transition:none;animation:none!important}}
 
+
+/* V2: original Plum & Paper palette; flat pigment and real-paper cues */
+:root {
+  --lavender:#B5A1CD;--peach:#EDE4D8;--olive:#57475C;--sage:#EDE4D8;
+  --cream:#FDF9F2;--paper:#EDE4D8;--neon:#D1F45C;--ink:#453047;--indigo:#453047;
+}
+.cover{background:#453047;color:#FDF9F2}
+.cover::before{display:none}
+.cover .grain{opacity:.25;mix-blend-mode:soft-light}
+.hdr{border-color:#B5A1CD68}
+.hdr nav a{background:linear-gradient(#D1F45C,#D1F45C) 0 100%/0 1px no-repeat}
+.namestrip h1{color:#FDF9F2}
+.introstrip{color:#EDE4D8}
+.introstrip strong{color:#FDF9F2}
+.contents a{border-color:#B5A1CD65;color:#FDF9F2}
+.contents a em,.avail{color:#EDE4D8}
+.contents a:hover{color:#D1F45C}
+.avail::before{background:#D1F45C}
+.rod{background:#B5A1CD;opacity:.66;height:1px;box-shadow:none}
+.strip,.strip.read{filter:none}
+.strip .paper{background-image:none;box-shadow:none;
+clip-path:polygon(1% 0,99% .1%,96% 14%,100% 27%,96% 42%,99% 65%,95% 83%,98% 99.9%,70% 99.6%,40% 100%,0 99.8%,2% 84%,0 64%,4% 43%,1% 27%,3% 13%)}
+.strip:nth-child(3n+1) .paper{clip-path:polygon(2% 0,100% 0,98% 16%,100% 37%,96% 59%,100% 84%,97% 99.7%,60% 100%,24% 99.8%,0 100%,3% 84%,1% 58%,4% 37%,0 17%)}
+.strip .paper::after{opacity:.40;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.44' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%237b7469' filter='url(%23grain)' opacity='.31' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+.strip .paper::before{content:"";position:absolute;inset:0;pointer-events:none;border-left:1px solid #776c5e18}
+.strip i{font-size:10.5px;padding:7px 3px;opacity:.94;}
+.strip:nth-child(6n+3) .paper{border-bottom:1px solid #8f827545}
+.install-caption{color:#FDF9F2}
+.install-caption small{color:#EDE4D8}
+.work,.about,.contact{background:#FDF9F2}
+.hang::before,.portrait::before{background:#B5A1CD;box-shadow:none;height:1px}
+.print,.mini,.toolbox span,.tags a{box-shadow:none;border:1px solid #45304724;}
+.print{background:#fff}
+.print.empty{background:#EDE4D8}
+.more{background-image:linear-gradient(#B5A1CD,#B5A1CD)}
+.contact .postage{background:#B5A1CD;box-shadow:none}
+@media(max-width:860px){.strip i{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -283,7 +322,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <a href="uxpa.html"><span><span class="dot" style="background:var(--lavender)"></span>01 &nbsp;UXPA NYC</span><em>Client · Web</em></a>
       <a href="be1space.html"><span><span class="dot" style="background:var(--indigo)"></span>02 &nbsp;Be1_Space</span><em>Product · App</em></a>
       <a href="forme.html"><span><span class="dot" style="background:var(--peach)"></span>03 &nbsp;Forme</span><em>Code · Quiz</em></a>
-      <a href="#about"><span><span class="dot" style="background:var(--sage)"></span>&nbsp;—&nbsp;&nbsp; About me</span><em>p. 28</em></a>
+      <a href="#about"><span><span class="dot" style="background:var(--sage)"></span>&nbsp;—&nbsp;&nbsp; About me</span><em></em></a>
     </nav>
     <p class="avail">Available for Summer 2027 internships</p>
   </div>
@@ -396,7 +435,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       </div>
       <div class="postage" aria-hidden="true">il</div>
     </div>
-    <div class="colophon"><span>Designed and coded by Irene Liang</span><span>Set in Newsreader, Courier Prime &amp; Caveat</span><span>Brooklyn, 2026</span></div>
+    <div class="colophon"><span>Designed and coded by Irene Liang</span><span>Set in Cormorant Garamond, Newsreader &amp; Hanken Grotesk</span><span>Brooklyn, 2026</span></div>
   </footer>
 
 <script>
@@ -421,7 +460,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
     ["English", "Then they said, Come, let us build ourselves a city, with a tower that reaches to the heavens"],
   ];
   /* plain paper, with tiny natural differences in tone */
-  const PAPERS = [["#e9dbc0", "#514039"], ["#f5e9d2", "#514039"], ["#d9c5a9", "#514039"], ["#e4d3bb", "#514039"], ["#c8b19a", "#514039"], ["#e1d5ca", "#514039"]];
+  const PAPERS = [["#EDE4D8", "#453047"], ["#FDF9F2", "#453047"], ["#E6DBCC", "#453047"], ["#F4EFE3", "#453047"], ["#E9E1D6", "#453047"], ["#F0E9DF", "#453047"]];
 
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -433,8 +472,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
     const n = Math.round(W / 44);
     let x = 0, i = 0;
     while (x < W - 20) {
-      const w = [23, 27, 31, 36][Math.floor(rand() * 4)];
-      const lengths = [.88,.68,.98,.77,.91,.59,.96,.84,.72,1,.91,.64];
+      const w = [14, 18, 22, 25][Math.floor(rand() * 4)];
+      const lengths = [.95,.83,.99,.93,.88,.96,.99,.90,.84,1,.98,.89];
       const h = Math.min(H, H * lengths[i % lengths.length] * (.94 + rand()*.065));
       const col = PAPERS[Math.floor(rand() * PAPERS.length)];
       const L = LANGS[i % LANGS.length];
@@ -447,8 +486,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       const run = el.querySelector("i"), seg = run.firstElementChild.offsetHeight;
       run.style.setProperty("--seg", seg + "px");
       run.style.animationDuration = Math.max(6, seg / 38) + "s";
-      strips.push({ el, run, x, w, h, lang: L[0], a: 0, v: 0, rest: (rand() - 0.5) * 0.9, fall: rand() });
-      x += w + 7 + rand() * 8; i++;
+      strips.push({ el, run, x, w, h, lang: L[0], a: 0, v: 0, rest: (rand() - 0.5) * 3.3, fall: rand() });
+      x += w + 8 + rand() * 12; i++;
     }
   }
   build();
@@ -477,7 +516,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
     hover = -1;
     for (let k = 0; k < strips.length; k++) {
       const s = strips[k];
-      const sx = s.x + s.w / 2 + Math.sin(s.a * Math.PI / 180) * y;
+      const sx = s.x + s.w / 2 - Math.sin(s.a * Math.PI / 180) * y;
       const hit = y > 0 && y < s.h && Math.abs(x - sx) < s.w / 2 + 4;
       if (hit) hover = k;
       if (!calm && y > 0 && y < s.h + 20 && ((pmx - s.x - s.w / 2) * (x - s.x - s.w / 2) <= 0 || hit)) {
