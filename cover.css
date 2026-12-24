@@ -1,0 +1,55 @@
+*{box-sizing:border-box}.stage{background:#A2645E;color:#FFF2DC;font:500 16px "Hanken Grotesk";margin:0;width:1600px;height:960px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' width='185' height='185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0h185v185H0z'/%3E%3C/svg%3E");opacity:.31;mix-blend-mode:overlay}
+.cover-header,.cover-footer{position:absolute;left:76px;right:76px;display:flex;align-items:center}.cover-header{top:42px;gap:45px;font-size:18px}.cover-header i{font:italic 44px 'Instrument Serif';letter-spacing:-3px;margin-right:33px}
+.cover-main{position:absolute;left:127px;top:155px;font:400 202px/.84 'Instrument Serif';letter-spacing:-.04em}
+.cover-main i{display:block;margin-left:119px}
+.cover-section{position:absolute;top:615px;left:137px;font:32px/1.15 'Instrument Serif'}
+.cover-small,.cover-footer{font:500 13px "Hanken Grotesk";text-transform:uppercase;letter-spacing:2.1px}.cover-small{display:block;margin-top:23px}.cover-footer{bottom:44px;justify-content:space-between}.cover-footer i{font:italic 22px 'Instrument Serif';text-transform:none;letter-spacing:0}
+.cover-article{position:absolute;right:100px;top:-42px;width:700px;height:886px;background:url(images/paper.webp) center/100% 100% no-repeat}
+.cover-article div{position:absolute;clip-path:polygon(0 3%,30% 4%,48% 0,100% 2%,100% 95%,68% 100%,41% 96%,0 99%)}
+.eye{left:226px;top:153px;width:44px;height:91px;background:url(images/eye.webp);transform:rotate(6deg)}
+.paint{left:510px;top:410px;width:36px;height:89px;background:url(images/paint.webp);transform:rotate(-6deg);filter:saturate(.43)}
+.tower{left:336px;top:495px;width:29px;height:120px;background:url(images/tower.webp) -167px -1px;transform:rotate(-2deg)}
+
+html{scroll-behavior:smooth}
+.hero{position:relative;overflow:hidden;background:#a2645e;height:100vh;height:100dvh}
+.stage{position:absolute;left:50%;transform-origin:top center; margin-left:-800px}
+.hero:before{pointer-events:none;z-index:1}.stage{overflow:visible;background:transparent}
+.hero a,button{color:inherit;text-decoration:none;cursor:pointer}button{border:none;background:none;padding:0}
+.cover-header a:hover{text-decoration:underline;text-underline-offset:6px}
+.cover-header,.cover-section,.cover-footer{z-index:2}.cover-header{font-size:20px}.cover-small{font-size:15px}
+.stamp{position:absolute;left:294px;top:6px;width:78px;height:96px;perspective:600px;transform:rotate(-6deg);transition:transform .35s}
+.stamp:hover,.stamp:focus-visible{transform:rotate(-1deg) translateY(-4px)}
+.flip{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.25,.75,.25,1)}
+.stamp[aria-pressed=true] .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:grid;place-items:center;background:#f6e6c7;color:#703038;backface-visibility:hidden;mask:linear-gradient(#000 0 0) center/90% 92% no-repeat,radial-gradient(circle,#000 4px,transparent 4.3px) center/8.5px 8.4px}
+.face:before{content:"";position:absolute;inset:5px;background:#f6e6c7}
+.face i{position:relative;display:block;width:61px;border:1px solid #93544d;font:italic 51px/76px 'Instrument Serif';letter-spacing:-3px}
+.stamp .verso{transform:rotateY(180deg)}.stamp .verso img{position:relative;width:66px;height:82px;object-fit:cover;}
+.info,.down{width:56px;height:56px;display:grid;place-items:center}
+.info span{border:1.5px solid;border-radius:50%;font:italic 22px/25px "Instrument Serif";width:28px;text-transform:none;letter-spacing:0}
+.cover-footer{bottom:26px;left:72px;right:70px}
+.info:hover span{background:#fff2dc;color:#653644}
+.down:hover{transform:translateY(4px)}
+
+
+
+dialog{width:min(90vw,640px);padding:0;border:none;color:#542432;background:#fff5e5}
+dialog::backdrop{background:#230d19aa}
+dialog img{width:45%;object-fit:cover;object-position:left;display:block}
+.panel{display:flex}.copy{padding:48px 24px;font:16px/1.45 "Hanken Grotesk"}.copy h3{font:italic 42px/1 "Instrument Serif";margin:0 0 12px}
+dialog button{position:absolute;right:10px;top:6px;font-size:26px;width:36px;height:36px}
+@media(max-width:950px) and (orientation:portrait){
+.stage{width:800px;height:1144px;margin-left:-400px}
+.cover-header{top:48px;left:46px;font-size:30px;gap:40px}.cover-header i{font-size:56px}
+.cover-main{left:46px;top:248px;font-size:148px}.cover-main i{margin-left:54px}
+.cover-section{left:52px;top:683px;font-size:38px}.cover-small{font-size:21px}
+.cover-article{right:-276px;top:-80px;scale:.81 1.12}
+.stamp{left:334px;top:10px;scale:1.14}
+.cover-footer{left:36px;right:40px;bottom:45px}.info,.down{scale:1.6}
+.thread{top:102px;left:-90px}#work em{display:none}
+}
+@media(max-width:510px){.panel{display:block}.photo{height:min(45svh,90vw);width:100%!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#542432!important}dialog img{width:100%;height:34vh;object-position:0 40%;object-fit:contain;background:#542432}.copy{padding:20px}dialog button{background:#fff5e5;border-radius:50%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.cover-main{margin:0}.stamp .verso{margin:0;padding:0}.cover-section{white-space:nowrap}.hero a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}

@@ -1,0 +1,58 @@
+:root {
+  --rose:#a2645e; --wine:#65313b; --ink:#41282b; --cream:#fbf3e6; --paper:#fff9ef;
+  --neon:#e9c88c; --lavender:#93534f; --peach:#e8c6ae; --olive:#673635; --sage:#f1dfc7;
+  --indigo:#824345; --mute:#785653;
+  --display:"Instrument Serif",Georgia,serif;
+  --sans:"Hanken Grotesk",Arial,sans-serif;
+}
+body{background:var(--cream);font:500 17px/1.5 var(--sans)}
+.hdr{background:var(--rose);color:#fff6e7;font:500 16px var(--sans);letter-spacing:0;text-transform:none;padding:16px 5vw}
+.hdr::after,.grain,.washi,.star,.chip,.swing::before,.swing::after,.hang::before,.taped::before,.vellum::before{display:none}
+.hdr .home{font:italic 28px/1 var(--display)}
+.hdr .home:hover{color:inherit}
+.hdr nav a:hover,.more:hover,.fields a:hover{background-size:100% 2px}
+.wrap,.work,.about,.contact{padding-inline:6vw;max-width:1640px;margin:auto}
+.work,.about{padding-block:clamp(50px,7vw,108px) 0}
+.work-head,.contact-in,.tags,.toolbox{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.work-head{border-bottom:1px solid var(--rose);padding-bottom:24px}
+.work-head h2,.contact h2{font:400 clamp(56px,7.6vw,120px)/1 var(--display);letter-spacing:-.035em;color:var(--wine);margin:0}
+.work-head span,.no,section.part h2 small,.fields dt,.more,.toolbox b,.next>span,.colophon,.back{
+  font:500 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)
+}
+.entry,.about-grid,.next,section.part,.colophon{border-color:#a2645e70}
+.entry h1,.entry h3,.about-grid h2,.next a strong{font:400 clamp(54px,6vw,100px)/1.04 var(--display);letter-spacing:-.025em;margin:8px 0;color:var(--wine)}
+.entry h3 a,.hang,.tags a,.more{text-decoration:none}
+.entry h3 a:hover,.tags a:hover{color:var(--rose)}
+.sub,.next a em,.hang .fig,.portrait .fig,.pic figcaption,.clip figcaption,.empty{font:italic 22px/1.25 var(--display);color:var(--indigo);transform:none}
+.sub{font-size:clamp(26px,2.2vw,34px)}
+.lede,.desc,.part p,.part li,.fields div,.vellum{font:500 17px/1.65 var(--sans);max-width:62ch}
+.fields div{font-size:15px;border-color:#a2645e61}
+.fields dd{min-width:0;overflow-wrap:anywhere}
+.more,.tags a,.fields a{color:var(--wine);background:none;border-bottom:1px solid var(--rose)}
+.more{display:inline-block;padding:10px 0 4px;margin-top:20px}
+.hang,.portrait{padding:0;margin:0;position:relative}
+.swing,.hang:hover .swing,.mini,.hang:hover .mini,.pic img,.clip video,.pic:hover img,.clip:hover video,.print,.vellum{transform:none;animation:none;box-shadow:none}
+.print,.pic img,.clip video,.mini{background:var(--paper);border:1px solid #a2645e48;padding:6px}
+.mini{bottom:-7%;right:-2%;width:25%}
+.hang .fig,.portrait .fig,.pic figcaption,.clip figcaption{font-size:20px;margin-top:16px;display:block}
+.empty{background:var(--wine);color:var(--cream);font-size:clamp(64px,9vw,150px);letter-spacing:-.045em}
+section.part>h2{font:400 39px/1.05 var(--display);color:var(--wine)}
+.vellum{background:#f3e4d2;border-left:2px solid var(--rose)}
+.about-grid{display:grid;grid-template-columns: .8fr 1.2fr;gap:7vw;padding-block:6vw;align-items:center}
+.portrait img{aspect-ratio:4/5;object-position:50% 30%}
+.toolbox{margin-top:30px;flex-wrap:wrap;justify-content:flex-start;gap:3vw}
+.toolbox span,.toolbox b{display:block;font-size:14px}
+.toolbox b{margin-bottom:10px;font-size:12px}
+.contact-in{border-top:1px solid var(--rose);padding-block:6vw;align-items:center}
+.postage{font:italic 68px/1 var(--display);padding:17px 30px;transform:rotate(6deg);outline:1px solid var(--rose);border:5px dotted var(--cream);color:var(--wine);background:#f1dfc7}
+.tags{flex-wrap:wrap;justify-content:flex-start}
+.contact .colophon{margin:0}
+.colophon{font-size:11px}
+@media(max-width:860px){
+ .about-grid{grid-template-columns:1fr;padding-block:44px}
+ .portrait{max-width:420px}.postage,.work-head span{display:none}
+ .work .entry{gap:42px}.work .entry:last-child{padding-bottom:44px}
+ .hdr .home{font-size:24px}.hdr nav{font-size:14px}
+ .next a{flex-wrap:wrap}.next a em{font-size:19px}
+ .contact-in{padding-block:48px}.tags{gap:16px}.toolbox{gap:18px}
+}

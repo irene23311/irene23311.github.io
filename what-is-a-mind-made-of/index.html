@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is a Mind Made Of? — Irene Liang</title>
+<link rel="stylesheet" href="../fonts.css">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f6f1e6;background:#090e11;font:17px/1.55 Arial,sans-serif;--gold:#eccc94;--muted:#b6babc;--line:#ffffff26;--edge:5vw}
 body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 68% 47%,#192326,transparent 62%);z-index:-3}
@@ -163,6 +164,10 @@ body.scanning{overflow:hidden}
 #inside [data-step="9"] blockquote{font-size:17px;max-height:7em;overflow:auto}
 #inside [data-step="9"] .actions{margin-top:24px}
 @media(max-height:560px){#scan{padding-top:40svh}#inside.scanning #sky{height:40svh}#scan strong{font-size:35px}#scan div{line-height:1.6}}
+
+.brand,h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-.018em}
+header,footer,nav button{font-family:"Hanken Grotesk",sans-serif}
+#credit a{color:#f6dfcb;text-decoration:none}#credit a:hover{text-decoration:underline}
 </style>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div id="spark" hidden aria-hidden="true"></div>
@@ -181,7 +186,7 @@ body.scanning{overflow:hidden}
 <header><div class="brand"><svg width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="#eccc94"><ellipse rx="18" ry="8" transform="rotate(-42)"/><ellipse rx="18" ry="8" transform="rotate(42)"/><circle r="15"/><circle r="2" fill="#eccc94"/></svg>Minds &amp; Machines</div>
 <nav><button id="sound" aria-pressed="false"><span id="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="statusText">Sound off</span></button><button id="about">About</button></nav></header>
 <main><canvas id="sky" aria-hidden="true"></canvas><section id="copy" tabindex="-1"></section></main>
-<footer><div class="meter" id="progress"></div><div id="credit">By Irene Liang</div><button class="back" id="back"></button></footer></div>
+<footer><div class="meter" id="progress"></div><div id="credit">By <a href="../index.html">Irene Liang</a></div><button class="back" id="back"></button></footer></div>
 <dialog id="info"><button aria-label="Close" onclick="info.close()">×</button><div class="tag">About the project</div><h3>What Is a Mind Made Of?</h3><p>An interactive thought experiment by Irene Liang for Minds and Machines at NYU. The exchange is scripted. Sound is optional. Your choices stay in this tab and disappear when you restart or reload.</p><button class="choice" id="motion"></button>
 <details><summary style="margin-top:26px;cursor:pointer">Artist’s statement &amp; readings (spoilers)</summary>
 <p>In Terry Bisson’s <i>They’re Made Out of Meat</i>, two aliens have trouble believing that meat can think. I wondered how I would sound to them if I said the same thing about silicon. I wanted to give someone a chance to catch themselves making that judgment.</p>
